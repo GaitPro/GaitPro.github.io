@@ -532,9 +532,9 @@
           data-en="Smart access control via VLLM-augmented gait recognition">結合 VLLM 與步態特徵的智慧門禁辨識系統</p>
 
         <div class="abstract"
-          data-zh="<b>摘要：</b>傳統生物辨識（如臉部、指紋）在實際應用中面臨通行效率與距離限制、偽造風險與隱私干擾兩大挑戰。步態辨識作為一種「遠距離、非接觸且難以偽造」的特徵，具有極高的安全優勢；然而現實環境的穿著改變、視角變化及多人通行、非法尾隨情境一直是技術難點。本專題結合<b>視覺大語言模型 (VLLM)</b>，利用 AI 的多模態泛化能力，解決複雜場景下的辨識精準度與異常行為判定問題。"
-          data-en="<b>Abstract: </b>Conventional biometrics such as face and fingerprint suffer from throughput limits at close range and risks of spoofing or privacy intrusion. Gait is a long-range, contactless and hard-to-forge trait, yet clothing changes, viewpoint shifts, multi-person flow and tailgating remain open problems. This project integrates <b>Vision-Language Models (VLLMs)</b> with gait features to address recognition accuracy and abnormal-behavior judgment in complex real-world scenes.">
-          <b>摘要：</b>傳統生物辨識（如臉部、指紋）在實際應用中面臨通行效率與距離限制、偽造風險與隱私干擾兩大挑戰。步態辨識作為一種「遠距離、非接觸且難以偽造」的特徵，具有極高的安全優勢；然而現實環境的穿著改變、視角變化及多人通行、非法尾隨情境一直是技術難點。本專題結合<b>視覺大語言模型 (VLLM)</b>，利用 AI 的多模態泛化能力，解決複雜場景下的辨識精準度與異常行為判定問題。
+          data-zh="<b>摘要：</b>傳統生物辨識（如臉部、指紋）在實際應用中面臨通行效率與距離限制、偽造風險與隱私干擾兩大挑戰。步態辨識作為一種「遠距離、非接觸且難以偽造」的特徵，具有極高的安全優勢；然而現實環境的穿著改變、視角變化及多人通行、非法尾隨情境一直是技術難點。本專題以<b>MediaPipe 骨架步態特徵</b>為基礎，完成離線的身分比對與尾隨判定，並規劃結合<b>視覺大語言模型 (VLLM)</b> 處理複雜場景與異常行為判定（尚未實作）。"
+          data-en="<b>Abstract: </b>Conventional biometrics such as face and fingerprint suffer from throughput limits at close range and risks of spoofing or privacy intrusion. Gait is a long-range, contactless and hard-to-forge trait, yet clothing changes, viewpoint shifts, multi-person flow and tailgating remain open problems. This project builds on <b>MediaPipe skeleton gait features</b> to deliver offline identity matching and tailgating decisions; integrating <b>Vision-Language Models (VLLMs)</b> for complex scenes is planned (not yet implemented).">
+          <b>摘要：</b>傳統生物辨識（如臉部、指紋）在實際應用中面臨通行效率與距離限制、偽造風險與隱私干擾兩大挑戰。步態辨識作為一種「遠距離、非接觸且難以偽造」的特徵，具有極高的安全優勢；然而現實環境的穿著改變、視角變化及多人通行、非法尾隨情境一直是技術難點。本專題以<b>MediaPipe 骨架步態特徵</b>為基礎，完成離線的身分比對與尾隨判定，並規劃結合<b>視覺大語言模型 (VLLM)</b> 處理複雜場景與異常行為判定（尚未實作）。
         </div>
 
         <div class="keywords-label" data-zh="關鍵詞" data-en="Keywords">關鍵詞</div>
@@ -572,7 +572,7 @@
         <div class="metrics-grid">
           <div class="metric-card">
             <div class="metric-value v-blue">83–86%</div>
-            <div class="metric-label" data-zh="Rank-1（3 人）<br>z-score＋歐氏距離<br>（改前基準 71–74%）" data-en="Rank-1 (3 people)<br>z-score + Euclidean<br>(baseline 71–74%)">Rank-1（3 人）<br>z-score＋歐氏距離<br>（改前基準 71–74%）</div>
+            <div class="metric-label" data-zh="Rank-1（3 人）<br>z-score＋歐氏距離<br>（改前基準 69–74%）" data-en="Rank-1 (3 people)<br>z-score + Euclidean<br>(baseline 69–74%)">Rank-1（3 人）<br>z-score＋歐氏距離<br>（改前基準 69–74%）</div>
           </div>
           <div class="metric-card">
             <div class="metric-value v-coral">FAR 100%</div>
@@ -632,9 +632,9 @@
             </div>
           </div>
           <div class="rs-note"
-            data-zh="<strong>可以宣稱：</strong>z-score＋歐氏距離使 Rank-1 由約 71–74% 提升到約 83–86%，且 cosine 無法設門檻。<strong>不宣稱：</strong>方向統一與左右腳對調在此資料集未見準確率提升；測試只有 42 個樣本，1 個樣本＝2.4%，相鄰兩列的差距只差 1～2 個樣本。"
-            data-en="<strong>Supported:</strong> z-score + Euclidean distance lifts Rank-1 from about 71–74% to about 83–86%, and cosine cannot be thresholded. <strong>Not claimed:</strong> direction unification and leg swap show no accuracy gain on this dataset; with 42 test samples one sample is 2.4%, so neighbouring rows differ by only 1–2 samples.">
-            <strong>可以宣稱：</strong>z-score＋歐氏距離使 Rank-1 由約 71–74% 提升到約 83–86%，且 cosine 無法設門檻。<strong>不宣稱：</strong>方向統一與左右腳對調在此資料集未見準確率提升；測試只有 42 個樣本，1 個樣本＝2.4%，相鄰兩列的差距只差 1～2 個樣本。
+            data-zh="<strong>可以宣稱：</strong>z-score＋歐氏距離使 Rank-1 由約 69–74% 提升到約 83–86%，而 cosine 在預設門檻 0.8 會放行所有陌生人，分數擠在 0.96–1.00 難以設門檻。<strong>不宣稱：</strong>EER 改善（cosine 的 EER 18.5% 為最低）；方向統一與左右腳對調在此資料集未見準確率提升；測試只有 42 個樣本，1 個樣本＝2.4%，相鄰兩列的差距只差 1～2 個樣本。"
+            data-en="<strong>Supported:</strong> z-score + Euclidean distance lifts Rank-1 from about 69–74% to about 83–86%, while cosine at the default 0.8 threshold accepts every stranger, with scores crowded into 0.96–1.00. <strong>Not claimed:</strong> an EER improvement (cosine's EER of 18.5% is the lowest); direction unification and leg swap show no accuracy gain on this dataset; with 42 test samples one sample is 2.4%, so neighbouring rows differ by only 1–2 samples.">
+            <strong>可以宣稱：</strong>z-score＋歐氏距離使 Rank-1 由約 69–74% 提升到約 83–86%，而 cosine 在預設門檻 0.8 會放行所有陌生人，分數擠在 0.96–1.00 難以設門檻。<strong>不宣稱：</strong>EER 改善（cosine 的 EER 18.5% 為最低）；方向統一與左右腳對調在此資料集未見準確率提升；測試只有 42 個樣本，1 個樣本＝2.4%，相鄰兩列的差距只差 1～2 個樣本。
           </div>
           <details class="rs-table">
             <summary data-zh="表格檢視" data-en="Table view">表格檢視</summary>
@@ -777,12 +777,12 @@
             <div class="feature-title" data-zh="解決方案" data-en="Our Solution">解決方案</div>
           </div>
           <div class="feature-body"
-            data-zh="以 VLLM 多模態能力處理複雜場景，整合 OpenGait/MediaPipe 步態特徵與 Agentic RAG 邏輯判斷，形成三層整合架構。<span class='arrow-line'>→ VLLM 語意層理解</span><span class='arrow-line'>→ MediaPipe Pose 即時擷取</span><span class='arrow-line'>→ Agentic RAG 邏輯決策</span>"
-            data-en="A three-layer pipeline combining VLLM multimodality, OpenGait/MediaPipe gait features and Agentic RAG reasoning to handle complex scenes.<span class='arrow-line'>→ VLLM semantic understanding</span><span class='arrow-line'>→ Real-time MediaPipe Pose</span><span class='arrow-line'>→ Agentic RAG decision logic</span>">
-            以 VLLM 多模態能力處理複雜場景，整合 OpenGait/MediaPipe 步態特徵與 Agentic RAG 邏輯判斷，形成三層整合架構。
-            <span class="arrow-line">→ VLLM 語意層理解</span>
-            <span class="arrow-line">→ MediaPipe Pose 即時擷取</span>
-            <span class="arrow-line">→ Agentic RAG 邏輯決策</span>
+            data-zh="以 MediaPipe 骨架步態特徵完成離線身分比對與尾隨判定；VLLM 與 Agentic RAG 為規劃中的後續層。<span class='arrow-line'>→ VLLM 語意層理解（規劃中）</span><span class='arrow-line'>→ MediaPipe Pose 骨架（Nano 以 30 FPS 錄影、離線抽取）</span><span class='arrow-line'>→ 規則式尾隨判定（Agentic RAG 規劃中）</span>"
+            data-en="MediaPipe skeleton gait features drive offline identity matching and tailgating decisions; VLLM and Agentic RAG are planned later layers.<span class='arrow-line'>→ VLLM semantic understanding (planned)</span><span class='arrow-line'>→ MediaPipe Pose skeletons (30 FPS recording on Nano, offline extraction)</span><span class='arrow-line'>→ Rule-based tailgating decisions (Agentic RAG planned)</span>">
+            以 MediaPipe 骨架步態特徵完成離線身分比對與尾隨判定；VLLM 與 Agentic RAG 為規劃中的後續層。
+            <span class="arrow-line">→ VLLM 語意層理解（規劃中）</span>
+            <span class="arrow-line">→ MediaPipe Pose 骨架（Nano 以 30 FPS 錄影、離線抽取）</span>
+            <span class="arrow-line">→ 規則式尾隨判定（Agentic RAG 規劃中）</span>
           </div>
         </div>
 
@@ -792,11 +792,11 @@
             <div class="feature-title" data-zh="實際效果" data-en="Verified Results">實際效果</div>
           </div>
           <div class="feature-body"
-            data-zh="離線評估（11/12–11/18，3 位受試者，樣本少，初步結果）：<span class='arrow-line'>→ ⭐ z-score＋歐氏距離：Rank-1 約 83–86%</span><span class='arrow-line'>→ ⭐ cosine 無法設門檻（門檻 0.8 時 FAR 100%）</span><span class='arrow-line'>→ ⭐ 尾隨規則模擬 10/10，真實兩人影片可同時追蹤</span>"
-            data-en="Offline evaluation (11/12–11/18, 3 subjects, small sample, preliminary):<span class='arrow-line'>→ ⭐ z-score + Euclidean: Rank-1 about 83–86%</span><span class='arrow-line'>→ ⭐ cosine cannot be thresholded (FAR 100% at 0.8)</span><span class='arrow-line'>→ ⭐ Tailgating rule 10/10 in simulation; real two-person clips tracked simultaneously</span>">
+            data-zh="離線評估（11/12–11/18，3 位受試者，樣本少，初步結果）：<span class='arrow-line'>→ ⭐ z-score＋歐氏距離：Rank-1 約 83–86%</span><span class='arrow-line'>→ ⭐ cosine 預設門檻 0.8 時 FAR 100%，分數擠在 0.96–1.00 難以設門檻</span><span class='arrow-line'>→ ⭐ 尾隨規則模擬 10/10，真實兩人影片可同時追蹤</span>"
+            data-en="Offline evaluation (11/12–11/18, 3 subjects, small sample, preliminary):<span class='arrow-line'>→ ⭐ z-score + Euclidean: Rank-1 about 83–86%</span><span class='arrow-line'>→ ⭐ cosine at the default 0.8 threshold: FAR 100%; scores crowd into 0.96–1.00, so a threshold is hard to set</span><span class='arrow-line'>→ ⭐ Tailgating rule 10/10 in simulation; real two-person clips tracked simultaneously</span>">
             離線評估（11/12–11/18，3 位受試者，樣本少，初步結果）：
             <span class="arrow-line">→ ⭐ z-score＋歐氏距離：Rank-1 約 83–86%</span>
-            <span class="arrow-line">→ ⭐ cosine 無法設門檻（門檻 0.8 時 FAR 100%）</span>
+            <span class="arrow-line">→ ⭐ cosine 預設門檻 0.8 時 FAR 100%，分數擠在 0.96–1.00 難以設門檻</span>
             <span class="arrow-line">→ ⭐ 尾隨規則模擬 10/10，真實兩人影片可同時追蹤</span>
           </div>
         </div>
@@ -811,18 +811,18 @@
       <div class="arch-grid">
         <div class="arch-card l-blue">
           <h3 data-zh="感知層" data-en="Perception Layer">感知層</h3>
-          <p data-zh="採用 OpenGait 框架搭配 ST-GCN 與 MediaPipe Pose，從邊緣裝置即時擷取使用者步態骨架特徵，形成 26 維特徵向量。"
-             data-en="OpenGait with ST-GCN and MediaPipe Pose extract gait skeleton features on edge devices in real time, forming a 26-dim feature vector.">採用 OpenGait 框架搭配 ST-GCN 與 MediaPipe Pose，從邊緣裝置即時擷取使用者步態骨架特徵，形成 26 維特徵向量。</p>
+          <p data-zh="【已實作，離線】Jetson Nano 以 30 FPS 錄影；MediaPipe Pose 於運算端離線抽取下半身骨架，形成 26 維步態特徵向量。OpenGait／SkeletonGait 為資料擴充後的升級方向。"
+             data-en="[Implemented, offline] The Jetson Nano records at 30 FPS; MediaPipe Pose extracts lower-body skeletons offline on the compute side, forming a 26-dim gait feature vector. OpenGait/SkeletonGait is a planned upgrade once more data is available.">【已實作，離線】Jetson Nano 以 30 FPS 錄影；MediaPipe Pose 於運算端離線抽取下半身骨架，形成 26 維步態特徵向量。OpenGait／SkeletonGait 為資料擴充後的升級方向。</p>
         </div>
         <div class="arch-card l-green">
           <h3 data-zh="認知層" data-en="Cognition Layer">認知層</h3>
-          <p data-zh="採用視覺大語言模型 (如 LLaVA) 賦予系統語意層理解能力，整合步態觀察、場景描述與行為意圖判斷。"
-             data-en="A vision-language model (e.g., LLaVA) provides semantic-level understanding that fuses gait observations, scene descriptions and behavior intent.">採用視覺大語言模型 (如 LLaVA) 賦予系統語意層理解能力，整合步態觀察、場景描述與行為意圖判斷。</p>
+          <p data-zh="【規劃中，尚未實作】擬採用視覺大語言模型（如 LLaVA）提供語意層理解，整合步態觀察、場景描述與行為意圖判斷。"
+             data-en="[Planned, not yet implemented] A vision-language model (e.g., LLaVA) is intended to provide semantic-level understanding that fuses gait observations, scene descriptions and behavior intent.">【規劃中，尚未實作】擬採用視覺大語言模型（如 LLaVA）提供語意層理解，整合步態觀察、場景描述與行為意圖判斷。</p>
         </div>
         <div class="arch-card l-orange">
           <h3 data-zh="決策層" data-en="Decision Layer">決策層</h3>
-          <p data-zh="引入 Agentic RAG 進行邏輯判斷與通行決策，支援反尾隨偵測，依據資料庫與規範進行通行／拒絕之自動判定。"
-             data-en="Agentic RAG performs logical reasoning and access decisions, supports anti-tailgating detection and applies database & policy to auto-decide pass/deny.">引入 Agentic RAG 進行邏輯判斷與通行決策，支援反尾隨偵測，依據資料庫與規範進行通行／拒絕之自動判定。</p>
+          <p data-zh="【規則版已實作，離線驗證】以多人追蹤、越門線順序與通過時間差判定 AUTH_PASS／UNVERIFIED／TAILGATE。Agentic RAG 規劃用於事後事件報告，尚未實作。"
+             data-en="[Rule-based version implemented, validated offline] Multi-person tracking, crossing order and time gap yield AUTH_PASS / UNVERIFIED / TAILGATE. Agentic RAG is planned for after-the-fact event reports and is not yet implemented.">【規則版已實作，離線驗證】以多人追蹤、越門線順序與通過時間差判定 AUTH_PASS／UNVERIFIED／TAILGATE。Agentic RAG 規劃用於事後事件報告，尚未實作。</p>
         </div>
       </div>
     </section>
@@ -836,11 +836,11 @@
             <div class="pair-title" data-zh="研究貢獻" data-en="Research Contributions">研究貢獻</div>
           </div>
           <div class="pair-body"
-            data-zh="<span class='arrow-line'>→ ① 視覺大語言模型結合步態辨識的三層整合架構</span><span class='arrow-line'>→ ② Jetson 邊緣裝置部署可行性實證 (MediaPipe Pose)</span><span class='arrow-line'>→ ③ 多人步態資料集與公式消融實驗（z-score＋歐氏距離使 Rank-1 約 71–74% → 83–86%）</span><span class='arrow-line'>→ ④ 離線尾隨判定（多人追蹤、越線順序、時間差）與限制分析</span>"
-            data-en="<span class='arrow-line'>→ ① Three-layer architecture integrating VLLM and gait</span><span class='arrow-line'>→ ② Feasibility on Jetson edge with MediaPipe Pose</span><span class='arrow-line'>→ ③ Multi-person gait dataset and formula ablation (z-score + Euclidean: Rank-1 about 71–74% → 83–86%)</span><span class='arrow-line'>→ ④ Offline tailgating decisions (multi-person tracking, crossing order, time gap) with limitation analysis</span>">
-            <span class="arrow-line">→ ① 視覺大語言模型結合步態辨識的三層整合架構</span>
-            <span class="arrow-line">→ ② Jetson 邊緣裝置部署可行性實證 (MediaPipe Pose)</span>
-            <span class="arrow-line">→ ③ 多人步態資料集與公式消融實驗（z-score＋歐氏距離使 Rank-1 約 71–74% → 83–86%）</span>
+            data-zh="<span class='arrow-line'>→ ① 結合步態辨識與尾隨偵測的三層架構設計（感知層與規則版決策層已實作，VLLM 與 RAG 規劃中）</span><span class='arrow-line'>→ ② Jetson 邊緣錄影與 FPS 實測（MediaPipe 即時僅 6–7 FPS，故採離線抽骨架）</span><span class='arrow-line'>→ ③ 多人步態資料集與公式消融實驗（z-score＋歐氏距離使 Rank-1 約 69–74% → 83–86%）</span><span class='arrow-line'>→ ④ 離線尾隨判定（多人追蹤、越線順序、時間差）與限制分析</span>"
+            data-en="<span class='arrow-line'>→ ① Three-layer architecture design for gait and tailgating (perception and rule-based decision layers implemented; VLLM and RAG planned)</span><span class='arrow-line'>→ ② Jetson edge recording and FPS benchmark (live MediaPipe only 6–7 FPS, hence offline extraction)</span><span class='arrow-line'>→ ③ Multi-person gait dataset and formula ablation (z-score + Euclidean: Rank-1 about 69–74% → 83–86%)</span><span class='arrow-line'>→ ④ Offline tailgating decisions (multi-person tracking, crossing order, time gap) with limitation analysis</span>">
+            <span class="arrow-line">→ ① 結合步態辨識與尾隨偵測的三層架構設計（感知層與規則版決策層已實作，VLLM 與 RAG 規劃中）</span>
+            <span class="arrow-line">→ ② Jetson 邊緣錄影與 FPS 實測（MediaPipe 即時僅 6–7 FPS，故採離線抽骨架）</span>
+            <span class="arrow-line">→ ③ 多人步態資料集與公式消融實驗（z-score＋歐氏距離使 Rank-1 約 69–74% → 83–86%）</span>
             <span class="arrow-line">→ ④ 離線尾隨判定（多人追蹤、越線順序、時間差）與限制分析</span>
           </div>
         </div>
@@ -851,11 +851,11 @@
             <div class="pair-title" data-zh="應用前景" data-en="Applications">應用前景</div>
           </div>
           <div class="pair-body"
-            data-zh="<span class='arrow-line'>→ ✓ 智慧門禁與反尾隨監控</span><span class='arrow-line'>→ ✓ 整合大語言模型進行直觀操作</span><span class='arrow-line'>→ ✓ 邊緣 AI 即時多模態監控</span><span class='arrow-line'>→ ✓ 擴展至其他遠距離生物辨識場景</span>"
-            data-en="<span class='arrow-line'>→ ✓ Smart access control &amp; anti-tailgating surveillance</span><span class='arrow-line'>→ ✓ Natural-language interaction via LLM</span><span class='arrow-line'>→ ✓ Real-time multimodal monitoring on edge</span><span class='arrow-line'>→ ✓ Extension to other long-range biometrics</span>">
+            data-zh="<span class='arrow-line'>→ ✓ 智慧門禁與反尾隨監控</span><span class='arrow-line'>→ ✓ 整合大語言模型進行直觀操作（未來工作）</span><span class='arrow-line'>→ ✓ 邊緣 AI 即時多模態監控（未來工作）</span><span class='arrow-line'>→ ✓ 擴展至其他遠距離生物辨識場景</span>"
+            data-en="<span class='arrow-line'>→ ✓ Smart access control &amp; anti-tailgating surveillance</span><span class='arrow-line'>→ ✓ Natural-language interaction via LLM (future work)</span><span class='arrow-line'>→ ✓ Real-time multimodal monitoring on edge (future work)</span><span class='arrow-line'>→ ✓ Extension to other long-range biometrics</span>">
             <span class="arrow-line">→ ✓ 智慧門禁與反尾隨監控</span>
-            <span class="arrow-line">→ ✓ 整合大語言模型進行直觀操作</span>
-            <span class="arrow-line">→ ✓ 邊緣 AI 即時多模態監控</span>
+            <span class="arrow-line">→ ✓ 整合大語言模型進行直觀操作（未來工作）</span>
+            <span class="arrow-line">→ ✓ 邊緣 AI 即時多模態監控（未來工作）</span>
             <span class="arrow-line">→ ✓ 擴展至其他遠距離生物辨識場景</span>
           </div>
         </div>
@@ -942,8 +942,8 @@
             <div class="date">2026 / 5 / 20</div>
             <h3 data-zh="步態辨識門禁系統使用者登錄與即時辨識實測"
                 data-en="User enrollment &amp; real-time recognition test">步態辨識門禁系統使用者登錄與即時辨識實測</h3>
-            <p data-zh="於 Jetson 平台以 MediaPipe Pose 完成 Alice、Bob 兩位使用者步態特徵登錄，並通過單人與混合通行情境的即時辨識測試，已知使用者分數穩定通過、未知人員均被正確拒絕。"
-               data-en="On the Jetson platform, enrolled Alice and Bob via MediaPipe Pose and ran real-time recognition for single and mixed-flow scenarios: known users passed with stable scores, unknown users correctly rejected.">於 Jetson 平台以 MediaPipe Pose 完成 Alice、Bob 兩位使用者步態特徵登錄，並通過單人與混合通行情境的即時辨識測試，已知使用者分數穩定通過、未知人員均被正確拒絕。</p>
+            <p data-zh="於 Jetson 平台以 MediaPipe Pose 完成 Alice、Bob 兩位使用者步態特徵登錄，並通過單人與混合通行情境的即時辨識測試，已知使用者分數穩定通過、未知人員被拒絕（僅 2 位使用者的小規模測試，後續 3 人資料顯示 cosine 的區分力有限）。"
+               data-en="On the Jetson platform, enrolled Alice and Bob via MediaPipe Pose and ran real-time recognition for single and mixed-flow scenarios: known users passed with stable scores and unknown users were rejected (a small two-user test; later three-person data show limited discrimination for cosine).">於 Jetson 平台以 MediaPipe Pose 完成 Alice、Bob 兩位使用者步態特徵登錄，並通過單人與混合通行情境的即時辨識測試，已知使用者分數穩定通過、未知人員被拒絕（僅 2 位使用者的小規模測試，後續 3 人資料顯示 cosine 的區分力有限）。</p>
             <a class="report-link" href="report-2026-05-20.html"
               data-zh="查看完整報告 →" data-en="View Full Report →">查看完整報告 →</a>
           </div>
@@ -978,8 +978,8 @@
             <div class="date">2026 / 11 / 16</div>
             <h3 data-zh="多人資料錄影、公式 2 同場次驗證與尾隨規則修正"
                 data-en="Multi-person recording, same-session validation of formula 2 &amp; tailgating rule fix">多人資料錄影、公式 2 同場次驗證與尾隨規則修正</h3>
-            <p data-zh="完成 3 位受試者與尾隨情境的 Jetson 錄影；同場次驗證 z-score＋歐氏距離使 EER 由約 40% 降到約 30%（樣本少，初步結果）；發現 cosine 會把陌生人當成授權者，並修正尾隨規則使被擋住的尾隨者不再隱形，模擬 10/10；真實影片受場地遮擋，緊跟型尾隨尚未偵測到，已記錄原因與對策。"
-               data-en="Recorded three subjects and tailgating scenarios on the Jetson; same-session validation shows z-score + Euclidean distance cuts EER from about 40% to about 30% (small sample, preliminary); found cosine accepts strangers as authorized and fixed the tailgating rule so occluded followers are no longer invisible (10/10 simulated); tailgating is not yet detected on real video due to occlusion at the site, with causes and countermeasures documented.">完成 3 位受試者與尾隨情境的 Jetson 錄影；同場次驗證 z-score＋歐氏距離使 EER 由約 40% 降到約 30%（樣本少，初步結果）；發現 cosine 會把陌生人當成授權者，並修正尾隨規則使被擋住的尾隨者不再隱形，模擬 10/10；真實影片受場地遮擋，緊跟型尾隨尚未偵測到，已記錄原因與對策。</p>
+            <p data-zh="完成 3 位受試者與尾隨情境的 Jetson 錄影；當日同場次初步驗證 z-score＋歐氏距離使 EER 由約 40% 降到約 30%（早期版本；11/18 以 S1 重新評估，結果見上方成果數據）；發現 cosine 會把陌生人當成授權者，並修正尾隨規則使被擋住的尾隨者不再隱形，模擬 10/10；真實影片受場地遮擋，緊跟型尾隨尚未偵測到，已記錄原因與對策。"
+               data-en="Recorded three subjects and tailgating scenarios on the Jetson; an early same-session check showed z-score + Euclidean distance cutting EER from about 40% to about 30% (superseded by the S1 re-evaluation on 11/18; see the results above); found cosine accepts strangers as authorized and fixed the tailgating rule so occluded followers are no longer invisible (10/10 simulated); tailgating is not yet detected on real video due to occlusion at the site, with causes and countermeasures documented.">完成 3 位受試者與尾隨情境的 Jetson 錄影；當日同場次初步驗證 z-score＋歐氏距離使 EER 由約 40% 降到約 30%（早期版本；11/18 以 S1 重新評估，結果見上方成果數據）；發現 cosine 會把陌生人當成授權者，並修正尾隨規則使被擋住的尾隨者不再隱形，模擬 10/10；真實影片受場地遮擋，緊跟型尾隨尚未偵測到，已記錄原因與對策。</p>
             <a class="report-link" href="report-2026-11-16.html"
               data-zh="查看完整報告 →" data-en="View Full Report →">查看完整報告 →</a>
           </div>
@@ -987,9 +987,18 @@
             <div class="date">2026 / 11 / 18</div>
             <h3 data-zh="尾隨補錄、S2 重錄、消融實驗結果與限制分析"
                 data-en="Tailgating re-recording, S2 session, ablation results &amp; limitations">尾隨補錄、S2 重錄、消融實驗結果與限制分析</h3>
-            <p data-zh="補錄並重錄兩人尾隨影片（S2），兩人已可同時追蹤；S1 三人消融：z-score＋歐氏距離使 Rank-1 由約 71–74% 提升到約 83–86%，cosine 無法設門檻；方向統一在此資料集未見提升，查出方向判斷失準的原因；尾隨身分驗證因鏡頭設定不同、樣本少而不宣稱準確度，如實整理限制。"
-               data-en="Re-recorded two-person tailgating clips (S2), now tracked simultaneously; S1 three-person ablation: z-score + Euclidean distance lifts Rank-1 from about 71–74% to about 83–86% while cosine cannot be thresholded; direction unification shows no gain here and the cause of unreliable direction detection was found; identity-verification accuracy for tailgating is not claimed because of the changed camera setup and small sample, with limitations documented.">補錄並重錄兩人尾隨影片（S2），兩人已可同時追蹤；S1 三人消融：z-score＋歐氏距離使 Rank-1 由約 71–74% 提升到約 83–86%，cosine 無法設門檻；方向統一在此資料集未見提升，查出方向判斷失準的原因；尾隨身分驗證因鏡頭設定不同、樣本少而不宣稱準確度，如實整理限制。</p>
+            <p data-zh="補錄並重錄兩人尾隨影片（S2），兩人已可同時追蹤；S1 三人消融：z-score＋歐氏距離使 Rank-1 由約 69–74% 提升到約 83–86%，cosine 在預設門檻 0.8 放行所有陌生人（但其 EER 18.5% 並不比歐氏距離差）；方向統一在此資料集未見提升，查出方向判斷失準的原因；尾隨身分驗證因鏡頭設定不同、樣本少而不宣稱準確度，如實整理限制。"
+               data-en="Re-recorded two-person tailgating clips (S2), now tracked simultaneously; S1 three-person ablation: z-score + Euclidean distance lifts Rank-1 from about 69–74% to about 83–86% while cosine at the default 0.8 threshold accepts every stranger (its EER of 18.5% is no worse than Euclidean); direction unification shows no gain here and the cause of unreliable direction detection was found; identity-verification accuracy for tailgating is not claimed because of the changed camera setup and small sample, with limitations documented.">補錄並重錄兩人尾隨影片（S2），兩人已可同時追蹤；S1 三人消融：z-score＋歐氏距離使 Rank-1 由約 69–74% 提升到約 83–86%，cosine 在預設門檻 0.8 放行所有陌生人（但其 EER 18.5% 並不比歐氏距離差）；方向統一在此資料集未見提升，查出方向判斷失準的原因；尾隨身分驗證因鏡頭設定不同、樣本少而不宣稱準確度，如實整理限制。</p>
             <a class="report-link" href="report-2026-11-18.html"
+              data-zh="查看完整報告 →" data-en="View Full Report →">查看完整報告 →</a>
+          </div>
+          <div class="timeline-item done">
+            <div class="date">2026 / 11 / 30</div>
+            <h3 data-zh="trt_pose 模型轉換測速與 Python 3.6 相容性"
+                data-en="trt_pose conversion benchmark &amp; Python 3.6 compatibility">trt_pose 模型轉換測速與 Python 3.6 相容性</h3>
+            <p data-zh="查明模型轉換中斷原因為記憶體不足；TensorRT 轉換成功，Jetson Nano 實測 16.4 FPS（假影像，僅模型推論與關節點解析，尚未接鏡頭）；完成 Python 3.6 相容性檢查並修改姿態模組。trt_pose 尚未接入辨識系統。"
+               data-en="Traced the interrupted model conversion to running out of memory; TensorRT conversion succeeded at 16.4 FPS on the Jetson Nano (dummy input, model inference and keypoint parsing only, no camera yet); checked Python 3.6 compatibility and updated the pose module. trt_pose is not yet integrated into the recognition system.">查明模型轉換中斷原因為記憶體不足；TensorRT 轉換成功，Jetson Nano 實測 16.4 FPS（假影像，僅模型推論與關節點解析，尚未接鏡頭）；完成 Python 3.6 相容性檢查並修改姿態模組。trt_pose 尚未接入辨識系統。</p>
+            <a class="report-link" href="report-2026-11-30.html"
               data-zh="查看完整報告 →" data-en="View Full Report →">查看完整報告 →</a>
           </div>
           <div class="timeline-item">
@@ -1006,14 +1015,9 @@
       <h2 class="section-heading" data-zh="參考資料" data-en="References">參考資料</h2>
       <div class="ref-wrap">
         <ol class="ref-list">
-          <li data-zh="作者（年份）。論文名稱。<em>期刊名稱</em>，卷(期)，頁碼。"
-              data-en="Author (Year). Paper Title. <em>Journal Name</em>, Vol(Issue), pages.">作者（年份）。論文名稱。<em>期刊名稱</em>，卷(期)，頁碼。</li>
-          <li data-zh="作者（年份）。書名。出版社。"
-              data-en="Author (Year). Book Title. Publisher.">作者（年份）。書名。出版社。</li>
-          <li data-zh="網站名稱。<a href='https://example.com' target='_blank'>https://example.com</a>（存取日期：2026 年 2 月）。"
-              data-en="Site Name. <a href='https://example.com' target='_blank'>https://example.com</a> (accessed Feb 2026).">網站名稱。<a href="https://example.com" target="_blank">https://example.com</a>（存取日期：2026 年 2 月）。</li>
-          <li data-zh="請依照指導教授要求的引用格式，持續新增參考文獻。"
-              data-en="Continue adding references in the citation style required by the advisor.">請依照指導教授要求的引用格式，持續新增參考文獻。</li>
+          <li>M. S. Nixon, J. N. Carter, “Automatic Recognition by Gait,” <em>Proceedings of the IEEE</em>, vol. 94, no. 11, pp. 2013–2024, Nov. 2006.</li>
+          <li>S. Jiang, Y. Wang, Y. Zhang, J. Sun, “Real Time Gait Recognition System Based on Kinect Skeleton Feature,” <em>ACCV 2014 Workshops</em>, LNCS 9008, Springer, 2015.</li>
+          <li>C. Fan, J. Liang, C. Shen, S. Hou, Y. Huang, S. Yu, “OpenGait: Revisiting Gait Recognition Towards Better Practicality,” <em>CVPR</em>, 2023, pp. 9707–9716.（未來工作：資料擴充後的升級方向）</li>
         </ol>
       </div>
     </section>

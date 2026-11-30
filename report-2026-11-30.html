@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>進度報告 — 2026/11/30</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      color: #333;
+      line-height: 1.8;
+      background: #f5f7fa;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a3a5c, #2a6496);
+      color: #fff;
+      text-align: center;
+      padding: 50px 20px 36px;
+    }
+    header h1 { font-size: 2rem; margin-bottom: 10px; }
+    header p  { font-size: 1rem; opacity: .85; }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 28px 0 0 0;
+      color: #2a6496;
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: bold;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.08);
+      margin-top: 28px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: #f0f4f8;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: .92rem;
+      color: #555;
+    }
+    .meta span strong { color: #1a3a5c; }
+
+    section { margin-bottom: 36px; }
+
+    section h3 {
+      font-size: 1.05rem;
+      color: #0056b3;
+      border-left: 3px solid #0056b3;
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+
+    section h4 {
+      font-size: .98rem;
+      color: #1a3a5c;
+      margin: 16px 0 8px 0;
+    }
+
+    .summary-text {
+      background: #f0f4f8;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: .96rem;
+      color: #444;
+      border-left: 4px solid #2a6496;
+    }
+
+    .code-block {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .88rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 10px 0;
+      white-space: pre;
+    }
+    .code-block .comment { color: #6c7086; }
+    .code-block .cmd     { color: #89dceb; }
+    .code-block .kw      { color: #cba6f7; }
+    .code-block .str     { color: #a6e3a1; }
+    .code-block .fn      { color: #89b4fa; }
+    .code-block .ok      { color: #a6e3a1; }
+    .code-block .err     { color: #f38ba8; }
+
+    .result-box {
+      background: #f0fff4;
+      border: 1px solid #68d391;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: .93rem;
+      color: #276749;
+      margin-top: 10px;
+    }
+    .result-box strong { color: #1a5236; }
+
+    .warning-box {
+      background: #fff8e1;
+      border: 1px solid #f0c040;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: .93rem;
+      color: #555;
+      margin-top: 14px;
+    }
+    .warning-box strong { color: #856404; }
+
+    .inline-code {
+      background: #eef1f5;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .9em;
+    }
+
+    table.issue-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: .92rem;
+    }
+    table.issue-table th,
+    table.issue-table td {
+      border: 1px solid #e0e6ef;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.issue-table th {
+      background: #f0f4f8;
+      color: #1a3a5c;
+      font-weight: bold;
+    }
+    table.issue-table tr:nth-child(even) td {
+      background: #fafbfd;
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 8px;
+    }
+    .bullet-list li {
+      padding: 6px 0 6px 20px;
+      position: relative;
+      font-size: .95rem;
+      border-bottom: 1px solid #eef1f5;
+    }
+    .bullet-list li:last-child { border-bottom: none; }
+    .bullet-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #2a6496;
+    }
+
+    .next-steps {
+      background: #eef4ff;
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+    .next-steps h4 {
+      font-size: 1rem;
+      color: #1a3a5c;
+      margin-bottom: 10px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,.15);
+      margin: 12px 0;
+    }
+    .video-wrapper video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .video-caption {
+      font-size: .88rem;
+      color: #666;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: #1a3a5c;
+      color: rgba(255,255,255,.7);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      .container { padding: 0 14px 48px; }
+      .card { padding: 24px 20px; }
+      .meta { flex-direction: column; gap: 8px; }
+      table.issue-table { font-size: .82rem; }
+      table.issue-table th, table.issue-table td { padding: 8px 6px; }
+    }
+    .figure { margin: 16px 0; text-align: center; }
+    .figure img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    }
+    .figure-row { display: flex; gap: 16px; align-items: flex-start; }
+    .figure-row .figure { flex: 1; }
+    .figure figcaption { font-size: .88rem; color: #666; margin-top: 6px; }
+
+    .fps-chart { width: 100%; height: auto; font-family: inherit; }
+    .fps-label { font-size: 13px; fill: #333; }
+    .fps-value { font-size: 13px; fill: #333; font-weight: bold; }
+    .fps-tick  { font-size: 12px; fill: #777; }
+    .fps-mark  { fill: #2a78d6; }
+    .fps-axis  { stroke: #c9ced6; stroke-width: 1; }
+    .fps-ref   { stroke: #8a8984; stroke-width: 1; stroke-dasharray: 4 4; }
+    .fps-bar:hover .fps-mark, .fps-bar:focus .fps-mark { fill: #1f5fae; }
+    .fps-bar:focus { outline: none; }
+
+    @media (max-width: 600px) { .figure-row { flex-direction: column; } }
+
+  
+    .formula {
+      background: #f7f9fc; border: 1px solid #e0e6ef; border-radius: 8px;
+      padding: 12px 16px; margin: 10px 0; font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.05rem; text-align: center; color: #1a3a5c;
+    }
+    .pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; font-size: .9rem; }
+    .pipeline span.step { background: #eef4ff; border: 1px solid #c9d8f0; border-radius: 6px; padding: 6px 10px; color: #1a3a5c; }
+    .pipeline span.arrow { color: #2a6496; font-weight: bold; }
+    .cv-chart { width: 100%; height: auto; font-family: inherit; --s1: #2a78d6; --s2: #eb6834; }
+    .cv-title { font-size: 15px; font-weight: bold; fill: #1a3a5c; }
+    .cv-txt   { font-size: 13px; fill: #555; }
+    .cv-val   { font-size: 13px; fill: #333; font-weight: bold; }
+    .cv-axis  { stroke: #c9ced6; stroke-width: 1; }
+    .cv-arrow { stroke-width: 2; fill: none; }
+    .cv-dist  { stroke: #333; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .cv-pt:hover circle, .cv-pt:focus circle { r: 8; }
+    .cv-pt:focus { outline: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>trt_pose 模型轉換測速與 Python 3.6 相容性</h1>
+  <p>應用視覺大語言模型於步態分析 — 2026 年 11 月 30 日</p>
+</header>
+
+<div class="container">
+  <a class="back-link" href="index.html">← 返回主頁</a>
+
+  <div class="card">
+    <div class="meta">
+      <span><strong>日期：</strong>2026 年 11 月 30 日</span>
+      <span><strong>指導教授：</strong>朱學亭老師</span>
+      <span><strong>目前階段：</strong>階段 7：即時姿態模型評估</span>
+    </div>
+
+    <section>
+      <h3>進度摘要</h3>
+      <div class="summary-text">
+        評估以 <strong>trt_pose（TensorRT）</strong>作為 Jetson Nano 的即時姿態模型。11/28 首次模型轉換中斷，今天查明原因是<strong>記憶體不足</strong>；
+        釋放記憶體並加入暫時 swap 後轉換成功，實測 <strong>16.4 FPS（假影像，只含模型推論與關節點解析）</strong>。
+        另完成 Python 3.6 相容性檢查並修改姿態模組。<strong>trt_pose 尚未接上鏡頭、也尚未接入辨識系統</strong>，目前系統使用的仍是 MediaPipe。
+      </div>
+    </section>
+
+    <section>
+      <h3>一、完成項目</h3>
+      <table class="issue-table">
+        <thead><tr><th>項目</th><th>內容</th><th>狀態</th></tr></thead>
+        <tbody>
+          <tr><td>中斷原因查證</td><td>由系統核心紀錄確認記憶體不足</td><td>完成</td></tr>
+          <tr><td>模型轉換與測速</td><td>trt_pose ResNet18 224×224，TensorRT fp16</td><td>完成</td></tr>
+          <tr><td>Python 3.6 相容性檢查</td><td>靜態語法與套件依賴檢查</td><td>完成</td></tr>
+          <tr><td>PR #21</td><td><span class="inline-code">pose.py</span> 改為使用時才載入 MediaPipe</td><td>已合併</td></tr>
+          <tr><td>PR #22</td><td>模型轉換與測速腳本 <span class="inline-code">trtpose_bench.py</span></td><td>已合併</td></tr>
+          <tr><td>鏡頭實測</td><td>需到現場走動</td><td>尚未進行</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>二、轉換中斷的原因：記憶體不足</h3>
+      <p>11/28 轉換模型時遠端連線逾時，當時推測是裝置因供電不足關機。今天查看開機時間，裝置之後<strong>沒有重開機</strong>，原推測不成立；核心紀錄顯示系統因記憶體不足結束了一個 Python 程序：</p>
+      <div class="code-block"><span class="err">python3 invoked oom-killer</span>
+Out of memory: Kill process (python3)
+anon-rss:1350636kB, file-rss:592492kB</div>
+      <ul class="bullet-list">
+        <li>該程序即測速程式是依程序名稱與時間研判；連線沒有回應與大量使用 swap 有關則是推論。</li>
+        <li>處置：關閉瀏覽器，並建立 4 GB 暫時 swap 檔（重開機後不自動啟用）。</li>
+        <li>腳本改為轉換後先存檔再比對、各階段記錄可用記憶體、紀錄即時寫出，避免再次中斷時遺失成果與線索。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>三、轉換與測速結果（Jetson Nano 4GB）</h3>
+      <table class="issue-table">
+        <thead><tr><th>項目</th><th>實測值</th></tr></thead>
+        <tbody>
+          <tr><td><strong>速度</strong></td><td><strong>16.4 FPS（每幀 61.0 ms，200 幀）</strong></td></tr>
+          <tr><td>轉換時間</td><td>185.5 秒（轉換結果已存檔，之後直接讀取）</td></tr>
+          <tr><td>可用記憶體</td><td>開始 2622 MB → 載入模型後 628 MB → 轉換結束 55 MB；推論時 851 MB</td></tr>
+          <tr><td>轉換前後輸出最大差</td><td>cmap 0.00007、paf 0.00031（一張隨機影像）</td></tr>
+          <tr><td>GPU 溫度</td><td>19.5 → 24.0 °C（短時間測試）</td></tr>
+        </tbody>
+      </table>
+      <div class="warning-box">
+        <strong>16.4 FPS 不是即時系統的速度。</strong>測試使用假影像，不含鏡頭擷取、影像前處理、畫面顯示與身分比對；
+        距離單人即時目標 15 FPS 只剩約 5.7 ms，加上其他工作後<strong>很可能低於 15 FPS</strong>（推測，待實測）。
+        當天未確認電源模式，也未測長時間運行與骨架品質。MediaPipe 先前量得的 6.1–6.9 FPS 包含鏡頭，量測範圍不同，<strong>兩者不可直接比較</strong>。
+        另外，增加 swap 研判是轉換成功的關鍵，但沒有做單獨對照。
+      </div>
+    </section>
+
+    <section>
+      <h3>四、Python 3.6 相容性</h3>
+      <p>trt_pose 只能使用裝置上的 Python 3.6，而 MediaPipe 裝在 Python 3.8，因此檢查主程式能否在 3.6 執行。</p>
+      <ul class="bullet-list">
+        <li>主要模組（鏡頭、姿態、步態公式、尾隨、主程式）通過 3.6 語法解析；只有一支模擬測試工具使用 3.8 語法。</li>
+        <li><span class="inline-code">pose.py</span> 在檔案開頭載入 MediaPipe，使主程式無法在 3.6 載入；改為只在建立 MediaPipe 估測器時載入，特徵計算與輸出格式不變。</li>
+        <li>開發電腦（Python 3.12）驗證：3.6 語法通過；模擬缺少 MediaPipe 時姿態模組與主程式可載入；有 MediaPipe 時估測器可正常建立。<strong>Jetson 上的 3.6 載入尚未測試。</strong></li>
+        <li>裝置的 Python 3.6 已具備 <span class="inline-code">dataclasses</span> 套件（唯讀確認）。</li>
+      </ul>
+      <div class="result-box">
+        <strong>初步傾向（尚未定案）：</strong>全部在 Jetson 的 Python 3.6 執行（單一程式）。需先完成鏡頭實測，並撰寫 trt_pose 版姿態估測器。
+      </div>
+    </section>
+
+    <section>
+      <h3>五、限制</h3>
+      <ul class="bullet-list">
+        <li>trt_pose 與 MediaPipe 的關節定義不同，身分模板需用 trt_pose <strong>重新登錄</strong>；先前以 MediaPipe 得到的準確率不能套用到 trt_pose。</li>
+        <li>trt_pose 沒有腳跟與腳尖；目前特徵只使用髖、膝、踝，不受影響。</li>
+        <li>多人同框、骨架品質與辨識準確率尚無任何 trt_pose 數據。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>六、後續規劃</h3>
+      <div class="next-steps">
+        <ul class="bullet-list">
+          <li>接鏡頭實測完整流程 FPS、各階段耗時與髖膝踝偵測比例（空景、單人、雙人）。</li>
+          <li>在 Jetson 更新程式（兩個 PR 已合併），做 Python 3.6 載入測試。</li>
+          <li>查證並選定視覺語言模型（VLM），開始語意分析實驗。</li>
+          <li>目標展示分三層：單人即時身分驗證、多人尾隨事件、非同步語意描述；另保留離線結果作為備援（皆為目標，尚未完成）。</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  &copy; 靜宜大學資訊工程學系 — 115 學年度第 1 學期 專題製作
+</footer>
+
+</body>
+</html>
