@@ -741,7 +741,7 @@
           <li data-zh="資料：S0 單人 10 趟（33 樣本）；S1 三人（84 樣本，測試 42）；S2 兩人尾隨 10 趟。人數少，所有差距<strong>不具統計顯著性</strong>。" data-en="Data: S0 one person, 10 trips (33 samples); S1 three people (84 samples, 42 test); S2 two-person tailgating, 10 trips. With so few people, none of the differences is <strong>statistically significant</strong>.">資料：S0 單人 10 趟（33 樣本）；S1 三人（84 樣本，測試 42）；S2 兩人尾隨 10 趟。人數少，所有差距<strong>不具統計顯著性</strong>。</li>
           <li data-zh="S1 登錄、S2 測試的鏡頭設定不同，模板會失準；腳踝出畫面或被遮擋，連續可用幀僅 0.2–2.8 秒。" data-en="Enrolling on S1 and testing on S2 changes the camera setup, so templates drift; ankles leave the frame or are occluded, leaving only 0.2–2.8 s of continuous usable frames.">S1 登錄、S2 測試的鏡頭設定不同，模板會失準；腳踝出畫面或被遮擋，連續可用幀僅 0.2–2.8 秒。</li>
           <li data-zh="兩人貼近時 MediaPipe 會丟掉其中一人；方向自動判斷在含站姿的窗口會失準（S1 準確率 60.7%，過濾靜止窗口後 69.4%）。" data-en="MediaPipe drops one person when two overlap; automatic direction detection fails on windows where the person stands still (S1 accuracy 60.7%, 69.4% after filtering static windows).">兩人貼近時 MediaPipe 會丟掉其中一人；方向自動判斷在含站姿的窗口會失準（S1 準確率 60.7%，過濾靜止窗口後 69.4%）。</li>
-          <li data-zh="尾隨偵測為<strong>離線驗證</strong>，尚未在 Jetson Nano 即時執行。" data-en="Tailgating detection is <strong>validated offline</strong>; it has not yet run in real time on the Jetson Nano.">尾隨偵測為<strong>離線驗證</strong>，尚未在 Jetson Nano 即時執行。</li>
+          <li data-zh="尾隨偵測為<strong>離線驗證</strong>，尚未在 Jetson Nano 即時執行；即時端目前輸出身分三態，多人版僅以合成資料驗證。" data-en="Tailgating detection is <strong>validated offline</strong>; it has not yet run in real time on the Jetson Nano. The live path outputs a three-state identity result, and the multi-person version is validated on synthetic data only.">尾隨偵測為<strong>離線驗證</strong>，尚未在 Jetson Nano 即時執行；即時端目前輸出身分三態，多人版僅以合成資料驗證。</li>
         </ul>
 
         <div class="rs-more">
@@ -811,13 +811,13 @@
       <div class="arch-grid">
         <div class="arch-card l-blue">
           <h3 data-zh="感知層" data-en="Perception Layer">感知層</h3>
-          <p data-zh="【已實作，離線】Jetson Nano 以 30 FPS 錄影；MediaPipe Pose 於運算端離線抽取下半身骨架，形成 26 維步態特徵向量。OpenGait／SkeletonGait 為資料擴充後的升級方向。"
-             data-en="[Implemented, offline] The Jetson Nano records at 30 FPS; MediaPipe Pose extracts lower-body skeletons offline on the compute side, forming a 26-dim gait feature vector. OpenGait/SkeletonGait is a planned upgrade once more data is available.">【已實作，離線】Jetson Nano 以 30 FPS 錄影；MediaPipe Pose 於運算端離線抽取下半身骨架，形成 26 維步態特徵向量。OpenGait／SkeletonGait 為資料擴充後的升級方向。</p>
+          <p data-zh="【離線已實作；即時為初步】離線以 MediaPipe 抽取下半身骨架形成 26 維特徵（成果數據皆來自此）。Jetson 即時端改用 trt_pose（約 14 FPS），12/7 已在真鏡頭錄下第一位登錄者並跑通即時辨識流程，尚無 trt_pose 準確率數據。"
+             data-en="[Offline implemented; live is preliminary] Offline, MediaPipe extracts lower-body skeletons into a 26-dim feature (all reported results come from this). The Jetson live path uses trt_pose (about 14 FPS); on 12/7 the first enrollee was recorded on the real camera and the live pipeline ran end to end. There is no trt_pose accuracy data yet.">【離線已實作；即時為初步】離線以 MediaPipe 抽取下半身骨架形成 26 維特徵（成果數據皆來自此）。Jetson 即時端改用 trt_pose（約 14 FPS），12/7 已在真鏡頭錄下第一位登錄者並跑通即時辨識流程，尚無 trt_pose 準確率數據。</p>
         </div>
         <div class="arch-card l-green">
           <h3 data-zh="認知層" data-en="Cognition Layer">認知層</h3>
-          <p data-zh="【規劃中，尚未實作】擬採用視覺大語言模型（如 LLaVA）提供語意層理解，整合步態觀察、場景描述與行為意圖判斷。"
-             data-en="[Planned, not yet implemented] A vision-language model (e.g., LLaVA) is intended to provide semantic-level understanding that fuses gait observations, scene descriptions and behavior intent.">【規劃中，尚未實作】擬採用視覺大語言模型（如 LLaVA）提供語意層理解，整合步態觀察、場景描述與行為意圖判斷。</p>
+          <p data-zh="【初步實作，開發電腦端】視覺語言模型（本機 gemma4:12b）只描述單人裁切圖的衣著，文字模型依規則文件產生中文通知；不參與身分判定與開門。實驗顯示其人數與左右方向判斷不可靠，故人數、位置交給骨架與規則。評估樣本僅 8 張，步態語意數值尚無標準答案。"
+             data-en="[Preliminary, on the laptop] A local vision-language model (gemma4:12b) only describes clothing on single-person crops, and a text model writes Chinese notifications from a rules document; it takes no part in identity decisions or door control. Experiments show its people-counting and left/right judgments are unreliable, so counting and position come from the skeleton and rules. Only 8 evaluation images; gait-semantics values have no ground truth.">【初步實作，開發電腦端】視覺語言模型（本機 gemma4:12b）只描述單人裁切圖的衣著，文字模型依規則文件產生中文通知；不參與身分判定與開門。實驗顯示其人數與左右方向判斷不可靠，故人數、位置交給骨架與規則。評估樣本僅 8 張，步態語意數值尚無標準答案。</p>
         </div>
         <div class="arch-card l-orange">
           <h3 data-zh="決策層" data-en="Decision Layer">決策層</h3>
@@ -999,6 +999,15 @@
             <p data-zh="查明模型轉換中斷原因為記憶體不足；TensorRT 轉換成功，Jetson Nano 實測 16.4 FPS（假影像，僅模型推論與關節點解析，尚未接鏡頭）；完成 Python 3.6 相容性檢查並修改姿態模組。trt_pose 尚未接入辨識系統。"
                data-en="Traced the interrupted model conversion to running out of memory; TensorRT conversion succeeded at 16.4 FPS on the Jetson Nano (dummy input, model inference and keypoint parsing only, no camera yet); checked Python 3.6 compatibility and updated the pose module. trt_pose is not yet integrated into the recognition system.">查明模型轉換中斷原因為記憶體不足；TensorRT 轉換成功，Jetson Nano 實測 16.4 FPS（假影像，僅模型推論與關節點解析，尚未接鏡頭）；完成 Python 3.6 相容性檢查並修改姿態模組。trt_pose 尚未接入辨識系統。</p>
             <a class="report-link" href="report-2026-11-30.html"
+              data-zh="查看完整報告 →" data-en="View Full Report →">查看完整報告 →</a>
+          </div>
+          <div class="timeline-item done">
+            <div class="date">2026 / 12 / 07</div>
+            <h3 data-zh="Jetson 即時辨識流程、語意層與首次真鏡頭錄製"
+                data-en="Jetson live-identity pipeline, semantic layer &amp; first real-camera recording">Jetson 即時辨識流程、語意層與首次真鏡頭錄製</h3>
+            <p data-zh="完成 Jetson 即時辨識（三態輸出）、事件串接、衣著描述與中文通知、本機展示畫面；12/7 在 Jetson 真鏡頭錄下第一位登錄者並跑通即時辨識流程。離線重播（MediaPipe）單次通過確認僅約 20%；trt_pose 尚無辨識準確率與陌生人數據，不宣稱能擋下陌生人。"
+               data-en="Built the Jetson live identity pipeline (three-state output), event chaining, clothing description with Chinese notifications and a local dashboard; on 12/7 recorded the first enrollee on the real camera and ran the live pipeline end to end. Offline replay (MediaPipe) confirms only about 20% of single passes; there is no trt_pose accuracy or stranger data yet, and we do not claim to block strangers.">完成 Jetson 即時辨識（三態輸出）、事件串接、衣著描述與中文通知、本機展示畫面；12/7 在 Jetson 真鏡頭錄下第一位登錄者並跑通即時辨識流程。離線重播（MediaPipe）單次通過確認僅約 20%；trt_pose 尚無辨識準確率與陌生人數據，不宣稱能擋下陌生人。</p>
+            <a class="report-link" href="report-2026-12-07.html"
               data-zh="查看完整報告 →" data-en="View Full Report →">查看完整報告 →</a>
           </div>
           <div class="timeline-item">

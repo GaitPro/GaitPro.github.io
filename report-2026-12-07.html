@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>進度報告 — 2026/12/07</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      color: #333;
+      line-height: 1.8;
+      background: #f5f7fa;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a3a5c, #2a6496);
+      color: #fff;
+      text-align: center;
+      padding: 50px 20px 36px;
+    }
+    header h1 { font-size: 2rem; margin-bottom: 10px; }
+    header p  { font-size: 1rem; opacity: .85; }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 28px 0 0 0;
+      color: #2a6496;
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: bold;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.08);
+      margin-top: 28px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: #f0f4f8;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: .92rem;
+      color: #555;
+    }
+    .meta span strong { color: #1a3a5c; }
+
+    section { margin-bottom: 36px; }
+
+    section h3 {
+      font-size: 1.05rem;
+      color: #0056b3;
+      border-left: 3px solid #0056b3;
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+
+    section h4 {
+      font-size: .98rem;
+      color: #1a3a5c;
+      margin: 16px 0 8px 0;
+    }
+
+    .summary-text {
+      background: #f0f4f8;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: .96rem;
+      color: #444;
+      border-left: 4px solid #2a6496;
+    }
+
+    .code-block {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .88rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 10px 0;
+      white-space: pre;
+    }
+    .code-block .comment { color: #6c7086; }
+    .code-block .cmd     { color: #89dceb; }
+    .code-block .kw      { color: #cba6f7; }
+    .code-block .str     { color: #a6e3a1; }
+    .code-block .fn      { color: #89b4fa; }
+    .code-block .ok      { color: #a6e3a1; }
+    .code-block .err     { color: #f38ba8; }
+
+    .result-box {
+      background: #f0fff4;
+      border: 1px solid #68d391;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: .93rem;
+      color: #276749;
+      margin-top: 10px;
+    }
+    .result-box strong { color: #1a5236; }
+
+    .warning-box {
+      background: #fff8e1;
+      border: 1px solid #f0c040;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: .93rem;
+      color: #555;
+      margin-top: 14px;
+    }
+    .warning-box strong { color: #856404; }
+
+    .inline-code {
+      background: #eef1f5;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .9em;
+    }
+
+    table.issue-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: .92rem;
+    }
+    table.issue-table th,
+    table.issue-table td {
+      border: 1px solid #e0e6ef;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.issue-table th {
+      background: #f0f4f8;
+      color: #1a3a5c;
+      font-weight: bold;
+    }
+    table.issue-table tr:nth-child(even) td {
+      background: #fafbfd;
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 8px;
+    }
+    .bullet-list li {
+      padding: 6px 0 6px 20px;
+      position: relative;
+      font-size: .95rem;
+      border-bottom: 1px solid #eef1f5;
+    }
+    .bullet-list li:last-child { border-bottom: none; }
+    .bullet-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #2a6496;
+    }
+
+    .next-steps {
+      background: #eef4ff;
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+    .next-steps h4 {
+      font-size: 1rem;
+      color: #1a3a5c;
+      margin-bottom: 10px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,.15);
+      margin: 12px 0;
+    }
+    .video-wrapper video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .video-caption {
+      font-size: .88rem;
+      color: #666;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: #1a3a5c;
+      color: rgba(255,255,255,.7);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      .container { padding: 0 14px 48px; }
+      .card { padding: 24px 20px; }
+      .meta { flex-direction: column; gap: 8px; }
+      table.issue-table { font-size: .82rem; }
+      table.issue-table th, table.issue-table td { padding: 8px 6px; }
+    }
+    .figure { margin: 16px 0; text-align: center; }
+    .figure img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    }
+    .figure-row { display: flex; gap: 16px; align-items: flex-start; }
+    .figure-row .figure { flex: 1; }
+    .figure figcaption { font-size: .88rem; color: #666; margin-top: 6px; }
+
+    .fps-chart { width: 100%; height: auto; font-family: inherit; }
+    .fps-label { font-size: 13px; fill: #333; }
+    .fps-value { font-size: 13px; fill: #333; font-weight: bold; }
+    .fps-tick  { font-size: 12px; fill: #777; }
+    .fps-mark  { fill: #2a78d6; }
+    .fps-axis  { stroke: #c9ced6; stroke-width: 1; }
+    .fps-ref   { stroke: #8a8984; stroke-width: 1; stroke-dasharray: 4 4; }
+    .fps-bar:hover .fps-mark, .fps-bar:focus .fps-mark { fill: #1f5fae; }
+    .fps-bar:focus { outline: none; }
+
+    @media (max-width: 600px) { .figure-row { flex-direction: column; } }
+
+  
+    .formula {
+      background: #f7f9fc; border: 1px solid #e0e6ef; border-radius: 8px;
+      padding: 12px 16px; margin: 10px 0; font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.05rem; text-align: center; color: #1a3a5c;
+    }
+    .pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; font-size: .9rem; }
+    .pipeline span.step { background: #eef4ff; border: 1px solid #c9d8f0; border-radius: 6px; padding: 6px 10px; color: #1a3a5c; }
+    .pipeline span.arrow { color: #2a6496; font-weight: bold; }
+    .cv-chart { width: 100%; height: auto; font-family: inherit; --s1: #2a78d6; --s2: #eb6834; }
+    .cv-title { font-size: 15px; font-weight: bold; fill: #1a3a5c; }
+    .cv-txt   { font-size: 13px; fill: #555; }
+    .cv-val   { font-size: 13px; fill: #333; font-weight: bold; }
+    .cv-axis  { stroke: #c9ced6; stroke-width: 1; }
+    .cv-arrow { stroke-width: 2; fill: none; }
+    .cv-dist  { stroke: #333; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .cv-pt:hover circle, .cv-pt:focus circle { r: 8; }
+    .cv-pt:focus { outline: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Jetson 即時辨識流程、語意層與首次真鏡頭錄製</h1>
+  <p>應用視覺大語言模型於步態分析 — 2026 年 12 月 1 日至 12 月 7 日</p>
+</header>
+
+<div class="container">
+  <a class="back-link" href="index.html">← 返回主頁</a>
+
+  <div class="card">
+    <div class="meta">
+      <span><strong>期間：</strong>2026 年 12 月 1 日至 12 月 7 日</span>
+      <span><strong>指導教授：</strong>朱學亭老師</span>
+      <span><strong>目前階段：</strong>階段 7：即時辨識與語意層整合</span>
+    </div>
+
+    <section>
+      <h3>進度摘要</h3>
+      <div class="summary-text">
+        本週完成<strong>從 Jetson 即時辨識、事件輸出，到開發電腦的衣著描述、中文通知與展示畫面</strong>的整條流程，並在 12/7 首次於 Jetson 真鏡頭上錄製第一位登錄者的資料、跑通即時辨識的煙霧測試。
+        <strong>但準確度數據仍只有舊的 MediaPipe 離線資料（3 人）；trt_pose 尚無任何辨識準確率，也沒有陌生人數據。</strong>
+        第二位登錄者與陌生人最快 12/9 才能錄。
+      </div>
+    </section>
+
+    <section>
+      <h3>一、系統分工（目前設計）</h3>
+      <div class="pipeline">
+        <span class="step">鏡頭</span><span class="arrow">→</span>
+        <span class="step">trt_pose 髖膝踝 6 點</span><span class="arrow">→</span>
+        <span class="step">約 1 秒視窗 → 26 維特徵</span><span class="arrow">→</span>
+        <span class="step">z-score＋歐氏距離</span><span class="arrow">→</span>
+        <span class="step">三態（確認／需人工確認／未知）</span><span class="arrow">→</span>
+        <span class="step">事件 JSON</span>
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Jetson 即時端</strong>：負責「是誰、幾個人」，不接門禁、不開門。</li>
+        <li><strong>開發電腦語意層</strong>：視覺語言模型只描述<strong>單人裁切圖的衣著</strong>（畫面只到胸口以下、不含臉），文字模型依規則文件產生中文通知與處置建議；<strong>不參與身分判定</strong>。</li>
+        <li>視覺語言模型實驗（8 張標註圖、提示詞在同批圖上挑選，偏樂觀）顯示：人數問法越複雜越不準，左右方向單幀與拼貼皆答錯；因此人數、位置、先後交給骨架與規則。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>二、本週新增的程式模組</h3>
+      <table class="issue-table">
+        <thead><tr><th>模組</th><th>內容</th><th>驗證程度</th></tr></thead>
+        <tbody>
+          <tr><td><span class="inline-code">trtpose_recorder.py</span></td><td>即時用 trt_pose 錄骨架，輸出格式與離線骨架檔相同</td><td>12/7 真鏡頭跑成功</td></tr>
+          <tr><td><span class="inline-code">build_templates.py</span></td><td>由錄製資料建模板與三態門檻；新增「驗證模式」（只有少數登錄者時以背景陌生人決定門檻）</td><td>舊資料與流程驗證</td></tr>
+          <tr><td><span class="inline-code">live_identity.py</span></td><td>Jetson 即時辨識；12/7 補上中斷時保存進行中的事件與鏡頭斷線自動重開</td><td>真鏡頭煙霧測試（流程）；重開與中斷保存未在 Jetson 驗證</td></tr>
+          <tr><td><span class="inline-code">live_identity_multi.py</span></td><td>多人版：每個追蹤 ID 一個辨識引擎</td><td>只有合成資料</td></tr>
+          <tr><td><span class="inline-code">replay_identity.py</span></td><td>把既有錄影的骨架逐幀餵進同一個辨識引擎</td><td>舊 MediaPipe 資料</td></tr>
+          <tr><td><span class="inline-code">vlm_describe.py</span>、<span class="inline-code">notify.py</span></td><td>衣著描述、中文通知（輸出經事實檢查，不過就退回固定模板）</td><td>舊錄影的裁切圖</td></tr>
+          <tr><td><span class="inline-code">dashboard.py</span>、<span class="inline-code">pipeline_watch.py</span></td><td>事件自動串接與本機展示畫面（含警告顯示）</td><td>Jetson 真實事件走通；視覺／文字模型當時未啟動</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>三、離線重播結果（舊 MediaPipe 資料，不是 trt_pose）</h3>
+      <p>S1 三人，登錄第 1–5 趟、重播第 6–10 趟（模板沒用過的趟次），模擬約 15 FPS：</p>
+      <table class="issue-table">
+        <thead><tr><th>項目</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><td>已登錄者 10 次通過</td><td>確認且正確 2（20%）、需人工確認 5、未知 3；<strong>沒有確認成別人</strong></td></tr>
+          <tr><td>整趟平均的 Rank-1（對照）</td><td>約 91–96%</td></tr>
+          <tr><td>陌生人樣本被放行（離線）</td><td>約 27–43%；整趟約 13–17%</td></tr>
+        </tbody>
+      </table>
+      <div class="warning-box">
+        <strong>單次通過只有約 1–2 個視窗，「確認」比例遠低於整趟平均的 Rank-1。</strong>系統因此以三態輸出、沒把握就請人看，
+        <strong>不宣稱能擋下陌生人</strong>（陌生人樣本約三到四成會被放行；trt_pose 沒有陌生人數據）。資料僅 3 人、每人趟數少，差距不具統計顯著性。
+      </div>
+    </section>
+
+    <section>
+      <h3>四、Jetson 真鏡頭實測（12/1–12/7）</h3>
+      <ul class="bullet-list">
+        <li>鏡頭於 12/1 重開機後恢復；新架設為離地 40 cm、距行走路線 2 m、平視，畫面只到胸口以下。</li>
+        <li>trt_pose 暖機後單人含顯示約 <strong>13.9–14.0 FPS</strong>（每幀推論約 66.5 ms），略低於原訂 15 FPS 目標；左右腳以人工抬腳驗證無認反。</li>
+        <li>12/7 首次在真鏡頭上跑錄製工具，約 13.9 FPS。預設的髖寬過濾條件使可用幀偏少，原因是畫面兩側邊緣為斜角、兩髖水平距離被透視放大（不是程式錯誤）；經討論<strong>將門檻由 0.15 放寬為 0.30</strong>，邊緣斜角幀會進來，<strong>對辨識準確度的影響未知</strong>。</li>
+        <li>第一位登錄者錄 10 趟共 <strong>22 個視窗</strong>（每趟 1–4 個，視窗重疊、不是 22 個獨立樣本），剛好達標、沒有餘裕。</li>
+        <li>即時辨識煙霧測試：流程可跑、產生 2 個事件（1 個確認、1 個需人工確認）並走完通知與展示畫面。此測試的模板門檻為手動指定、只有一位登錄者，<strong>結果只證明流程，不代表準確度</strong>。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>五、步態語意數值（探索性）</h3>
+      <p>程式可由骨架算出步幅（以腿長為單位）、膝角範圍與大腿擺動幅度，並以中性文字描述。<strong>刻意不提供步頻與左右對稱</strong>（步頻偵測會把腳踝抖動當成步伐；單側鏡頭的近側與遠側腿品質不同）。
+        同一人不同行走方向的膝角範圍差很大（約 22° 對 44°），<strong>不可當作能分辨人的證據</strong>。另備有模擬條件（正常／慢走／模擬跛行）的分析腳本，尚無實際資料。</p>
+    </section>
+
+    <section>
+      <h3>六、限制</h3>
+      <ul class="bullet-list">
+        <li>目前只有一位登錄者的 trt_pose 資料，預設模式無法建模板；第二位登錄者與陌生人最快 12/9 錄製。</li>
+        <li>多人版在兩人交叉時追蹤 ID 會互換（合成測試：每幀移動 3 px 時 13/30 次互換）；真實比例未知，多人結果只能當流程驗證。</li>
+        <li>視覺語言模型在僅拍到腰部以下的裁切圖上，衣著描述不可靠；僅用於讓值班人員在畫面中找到人，不用來認人。</li>
+        <li>通知規則文件是範例，指導教授尚未確認；系統不開門、不接門禁。</li>
+        <li>本頁不放任何人像或錄影；裁切圖與特徵資料屬個資，不公開。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>七、後續規劃</h3>
+      <div class="next-steps">
+        <ul class="bullet-list">
+          <li>12/9：錄第二位登錄者、陌生人與模擬條件資料，建模板並評估；陌生人須是從未參與建模的人，樣本數不足時只呈現結果、不算比例。</li>
+          <li>在 Jetson 上用該模板做即時驗證，事件送開發電腦產生通知；多人同框有時間才做。</li>
+          <li>12/10 交 3–5 分鐘展示影片；保底素材為離線重播與已錄製的展示畫面。</li>
+          <li>12/17 成果展。</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  &copy; 靜宜大學資訊工程學系 — 115 學年度第 1 學期 專題製作
+</footer>
+
+</body>
+</html>
