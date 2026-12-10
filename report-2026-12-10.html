@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>進度報告 — 2026/12/10</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      color: #333;
+      line-height: 1.8;
+      background: #f5f7fa;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a3a5c, #2a6496);
+      color: #fff;
+      text-align: center;
+      padding: 50px 20px 36px;
+    }
+    header h1 { font-size: 2rem; margin-bottom: 10px; }
+    header p  { font-size: 1rem; opacity: .85; }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 28px 0 0 0;
+      color: #2a6496;
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: bold;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.08);
+      margin-top: 28px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: #f0f4f8;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: .92rem;
+      color: #555;
+    }
+    .meta span strong { color: #1a3a5c; }
+
+    section { margin-bottom: 36px; }
+
+    section h3 {
+      font-size: 1.05rem;
+      color: #0056b3;
+      border-left: 3px solid #0056b3;
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+
+    section h4 {
+      font-size: .98rem;
+      color: #1a3a5c;
+      margin: 16px 0 8px 0;
+    }
+
+    .summary-text {
+      background: #f0f4f8;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: .96rem;
+      color: #444;
+      border-left: 4px solid #2a6496;
+    }
+
+    .code-block {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .88rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 10px 0;
+      white-space: pre;
+    }
+    .code-block .comment { color: #6c7086; }
+    .code-block .cmd     { color: #89dceb; }
+    .code-block .kw      { color: #cba6f7; }
+    .code-block .str     { color: #a6e3a1; }
+    .code-block .fn      { color: #89b4fa; }
+    .code-block .ok      { color: #a6e3a1; }
+    .code-block .err     { color: #f38ba8; }
+
+    .result-box {
+      background: #f0fff4;
+      border: 1px solid #68d391;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: .93rem;
+      color: #276749;
+      margin-top: 10px;
+    }
+    .result-box strong { color: #1a5236; }
+
+    .warning-box {
+      background: #fff8e1;
+      border: 1px solid #f0c040;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: .93rem;
+      color: #555;
+      margin-top: 14px;
+    }
+    .warning-box strong { color: #856404; }
+
+    .inline-code {
+      background: #eef1f5;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .9em;
+    }
+
+    table.issue-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: .92rem;
+    }
+    table.issue-table th,
+    table.issue-table td {
+      border: 1px solid #e0e6ef;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.issue-table th {
+      background: #f0f4f8;
+      color: #1a3a5c;
+      font-weight: bold;
+    }
+    table.issue-table tr:nth-child(even) td {
+      background: #fafbfd;
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 8px;
+    }
+    .bullet-list li {
+      padding: 6px 0 6px 20px;
+      position: relative;
+      font-size: .95rem;
+      border-bottom: 1px solid #eef1f5;
+    }
+    .bullet-list li:last-child { border-bottom: none; }
+    .bullet-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #2a6496;
+    }
+
+    .next-steps {
+      background: #eef4ff;
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+    .next-steps h4 {
+      font-size: 1rem;
+      color: #1a3a5c;
+      margin-bottom: 10px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,.15);
+      margin: 12px 0;
+    }
+    .video-wrapper video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .video-caption {
+      font-size: .88rem;
+      color: #666;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: #1a3a5c;
+      color: rgba(255,255,255,.7);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      .container { padding: 0 14px 48px; }
+      .card { padding: 24px 20px; }
+      .meta { flex-direction: column; gap: 8px; }
+      table.issue-table { font-size: .82rem; }
+      table.issue-table th, table.issue-table td { padding: 8px 6px; }
+    }
+    .figure { margin: 16px 0; text-align: center; }
+    .figure img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    }
+    .figure-row { display: flex; gap: 16px; align-items: flex-start; }
+    .figure-row .figure { flex: 1; }
+    .figure figcaption { font-size: .88rem; color: #666; margin-top: 6px; }
+
+    .fps-chart { width: 100%; height: auto; font-family: inherit; }
+    .fps-label { font-size: 13px; fill: #333; }
+    .fps-value { font-size: 13px; fill: #333; font-weight: bold; }
+    .fps-tick  { font-size: 12px; fill: #777; }
+    .fps-mark  { fill: #2a78d6; }
+    .fps-axis  { stroke: #c9ced6; stroke-width: 1; }
+    .fps-ref   { stroke: #8a8984; stroke-width: 1; stroke-dasharray: 4 4; }
+    .fps-bar:hover .fps-mark, .fps-bar:focus .fps-mark { fill: #1f5fae; }
+    .fps-bar:focus { outline: none; }
+
+    @media (max-width: 600px) { .figure-row { flex-direction: column; } }
+
+  
+    .formula {
+      background: #f7f9fc; border: 1px solid #e0e6ef; border-radius: 8px;
+      padding: 12px 16px; margin: 10px 0; font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.05rem; text-align: center; color: #1a3a5c;
+    }
+    .pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; font-size: .9rem; }
+    .pipeline span.step { background: #eef4ff; border: 1px solid #c9d8f0; border-radius: 6px; padding: 6px 10px; color: #1a3a5c; }
+    .pipeline span.arrow { color: #2a6496; font-weight: bold; }
+    .cv-chart { width: 100%; height: auto; font-family: inherit; --s1: #2a78d6; --s2: #eb6834; }
+    .cv-title { font-size: 15px; font-weight: bold; fill: #1a3a5c; }
+    .cv-txt   { font-size: 13px; fill: #555; }
+    .cv-val   { font-size: 13px; fill: #333; font-weight: bold; }
+    .cv-axis  { stroke: #c9ced6; stroke-width: 1; }
+    .cv-arrow { stroke-width: 2; fill: none; }
+    .cv-dist  { stroke: #333; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .cv-pt:hover circle, .cv-pt:focus circle { r: 8; }
+    .cv-pt:focus { outline: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>單人真即時測試：換衣服的登錄者</h1>
+  <p>應用視覺大語言模型於步態分析 — 2026 年 12 月 10 日</p>
+</header>
+
+<div class="container">
+  <a class="back-link" href="index.html">← 返回主頁</a>
+
+  <div class="card">
+    <div class="meta">
+      <span><strong>日期：</strong>2026 年 12 月 10 日</span>
+      <span><strong>指導教授：</strong>朱學亭老師</span>
+      <span><strong>目前階段：</strong>階段 7：即時辨識與語意層整合</span>
+    </div>
+
+    <section>
+      <h3>進度摘要</h3>
+      <div class="summary-text">
+        當天只有登錄者一人在場，因此做了一個能做的測試：<strong>登錄者穿與登錄時不同的衣服，走 5 趟</strong>，Jetson 即時辨識、開發電腦的展示畫面同步即時顯示（這次不是事後重播）。
+        5 趟共產生 21 筆事件：<strong>確認 5、需人工確認 7、未知 9</strong>。
+        下午登錄者在當天以現在這套衣服另錄一場（24 趟）當模板，再走三批：確認率明顯上升（8/9、12/13、9/10），但這是<strong>同一天、同一套衣服、同一個人</strong>，與上午的結果合看才完整。
+        <strong>這是單人、小樣本的現場紀錄，不是準確度；沒有路人，仍不能宣稱能擋下陌生人。</strong>
+      </div>
+    </section>
+
+    <section>
+      <h3>一、設定</h3>
+      <ul class="bullet-list">
+        <li>模板：多場次登錄（T1＋T2，兩場都是同一套衣服）；當天穿的衣服與登錄時不同。</li>
+        <li>Jetson 即時辨識寫出事件，開發電腦每隔數秒拉回並由展示畫面逐筆顯示；展示畫面上方沒有重播註記。</li>
+        <li>一個人在場，沒有路人、沒有現場記錄表，也沒有手機拍到 Jetson 螢幕。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>二、結果</h3>
+      <table class="issue-table">
+        <thead><tr><th>判定</th><th>事件數</th><th>比例</th><th>距離範圍</th></tr></thead>
+        <tbody>
+          <tr><td>確認</td><td>5</td><td>24%</td><td>3.16–3.99</td></tr>
+          <tr><td>需人工確認</td><td>7</td><td>33%</td><td>4.28–4.81</td></tr>
+          <tr><td>未知</td><td>9</td><td>43%</td><td>5.12–6.41</td></tr>
+        </tbody>
+      </table>
+      <ul class="bullet-list">
+        <li>21 筆事件最近的人都是登錄者，距離中位數 4.65。對照 12/9 第二批（同模板、同一套衣服）14 筆：確認 4、需人工確認 7、未知 3，中位數 4.54；分佈相近。</li>
+        <li><strong>事件不等於趟次</strong>：5 趟產生 21 筆，每筆只有 1–3.5 秒、多數只有 1 個視窗，一次通過會被切成好幾筆。沒有記錄表，無法把事件對回趟次與方向，因此只在事件層級呈現，<strong>不說「5 趟中幾趟被認出」</strong>。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>三、不能說的事（上午測試）</h3>
+      <ul class="bullet-list">
+        <li><strong>不能說衣著沒有影響</strong>：模板含兩個場次，跨場次變異與衣著混在一起，無法拆開。</li>
+        <li><strong>不能說能擋下陌生人</strong>：這次沒有任何路人；沒進過建模的人仍未測。</li>
+        <li>比例是這一次、這一個人的現場紀錄，不是準確率。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>四、下午：當天登錄、當天測試</h3>
+      <p>登錄者在當天另錄一場（24 趟，左右各 12），衣服與上午即時測試相同。之後走了三批，事件分別存放：</p>
+      <table class="issue-table">
+        <thead><tr><th>批次</th><th>模板</th><th>確認</th><th>需人工確認</th><th>未知</th><th>距離中位數</th></tr></thead>
+        <tbody>
+          <tr><td>上午（換衣、5 趟）</td><td>T1＋T2</td><td>5</td><td>7</td><td>9</td><td>4.65</td></tr>
+          <tr><td>下午一（5 趟）</td><td>當天場次</td><td>8</td><td>1</td><td>0</td><td>4.07</td></tr>
+          <tr><td>下午二（6 趟）</td><td>當天場次</td><td>12</td><td>1</td><td>0</td><td>3.95</td></tr>
+          <tr><td>下午三（6 趟）</td><td>T1＋T2＋當天場次</td><td>9</td><td>1</td><td>0</td><td>3.99</td></tr>
+        </tbody>
+      </table>
+      <ul class="bullet-list">
+        <li><strong>確認率上升是預期的</strong>：登錄與測試同一天、同一套衣服，距離本來就會變小；這<strong>不是</strong>「準確率提升」，也不能推到隔天或換衣服。</li>
+        <li>下午三把較早的場次加進模板、門檻也更嚴（確認門檻 4.62，下午一、二為 5.09），確認率沒有掉；只說明加入舊場次沒有拖垮當天的辨識，<strong>不是多場次有幫助的證據</strong>（當天場次仍在模板內）。</li>
+        <li>門檻放寬到 5.09 時，冒充者也更容易被確認；這次<strong>沒有任何陌生人</strong>，這個風險沒有數據。</li>
+        <li>每批只有 9～13 筆事件、每趟約 2 筆，差一兩筆就差十個百分點以上。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>五、限制與後續</h3>
+      <ul class="bullet-list">
+        <li>仍缺：沒進過建模的路人、跨天測試（隔天與隔多天）、跨天換衣測試、第二位登錄者（P02 只有 1 個可用視窗）。</li>
+        <li>事件切碎的比例偏高（一次通過約 4 筆），需要再調整事件的合併方式，或改以通過為單位統計。</li>
+        <li>本頁不放人像或錄影；裁切圖與特徵資料屬個資，不公開。</li>
+        <li>12/17 成果展前，優先補跨天、換衣與路人測試，並使用記錄表。</li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  &copy; 靜宜大學資訊工程學系 — 115 學年度第 1 學期 專題製作
+</footer>
+
+</body>
+</html>
