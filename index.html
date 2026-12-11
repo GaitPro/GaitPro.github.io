@@ -569,9 +569,45 @@
       <div class="metrics-block">
         <div class="metrics-head">
           <h2 data-zh="成果數據展示" data-en="Results at a Glance">成果數據展示</h2>
-          <p data-zh="上半：2026/11/12–11/18 離線評估（MediaPipe，3 位受試者）｜下半：12/9–12/10 Jetson 即時實測（trt_pose，單一受試者）｜樣本少，數字為初步結果"
-             data-en="Top: offline evaluation 11/12–11/18 (MediaPipe, 3 subjects) | Bottom: Jetson live tests 12/9–12/10 (trt_pose, one subject) | small samples; preliminary">上半：2026/11/12–11/18 離線評估（MediaPipe，3 位受試者）｜下半：12/9–12/10 Jetson 即時實測（trt_pose，單一受試者）｜樣本少，數字為初步結果</p>
+          <p data-zh="上方：Jetson 即時實測（12/9–12/10，trt_pose，單一受試者）｜下方：離線方法驗證（11/12–11/18，MediaPipe，3 位受試者）｜樣本少，數字為初步結果"
+             data-en="Top: Jetson live tests 12/9–12/10 (trt_pose, one subject) | Below: offline method validation 11/12–11/18 (MediaPipe, 3 subjects) | small samples; preliminary">上方：Jetson 即時實測（12/9–12/10，trt_pose，單一受試者）｜下方：離線方法驗證（11/12–11/18，MediaPipe，3 位受試者）｜樣本少，數字為初步結果</p>
         </div>
+
+        <div class="highlights-title" style="margin-top:28px" data-zh="即時辨識成果（Jetson，trt_pose）" data-en="Live results (Jetson, trt_pose)">即時辨識成果（Jetson，trt_pose）</div>
+        <!-- Chart 5: Jetson live (trt_pose), added 2026-12-11 -->
+        <div class="rs-card" style="margin-top:22px">
+          <h3 data-zh="Jetson 即時辨識（trt_pose，單一受試者）：確認比例" data-en="Jetson live identity (trt_pose, one subject): confirmed share">Jetson 即時辨識（trt_pose，單一受試者）：確認比例</h3>
+          <div class="rs-sub" data-zh="每列＝一批現場事件中判定為「確認」的比例；事件不等於趟次（一次通過常被切成約 4 筆）" data-en="Each row = share of events in one live batch judged 'confirmed'; events are not trips (one pass is often split into about 4 events)">每列＝一批現場事件中判定為「確認」的比例；事件不等於趟次（一次通過常被切成約 4 筆）</div>
+          <div class="rs-legend">
+            <span style="--c:#eb6834" data-zh="登錄與測試不同場次（12/9 第二批含同日 T2，非獨立）" data-en="Enroll and test in different sessions (12/9 batch 2 includes same-day T2, not independent)">登錄與測試不同場次（12/9 第二批含同日 T2，非獨立）</span>
+            <span style="--c:#2a78d6" data-zh="當天登錄、當天測試（同人同衣）" data-en="Same-day enroll and test (same person, same clothes)">當天登錄、當天測試（同人同衣）</span>
+          </div>
+          <div class="rs-row"><div class="rs-name"><span data-zh="12/9 第一批" data-en="12/9 batch 1">12/9 第一批</span><small data-zh="7 筆" data-en="7 events">7 筆</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 0／需人工確認 2／未知 5"><span class="rs-fill" style="--c:#eb6834;width:0%"></span><span class="rs-val">0/7</span></div></div></div>
+          <div class="rs-row"><div class="rs-name"><span data-zh="12/9 第二批" data-en="12/9 batch 2">12/9 第二批</span><small data-zh="14 筆，模板含同日 T2" data-en="14 events, template includes same-day T2">14 筆，模板含同日 T2</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 4／需人工確認 7／未知 3"><span class="rs-fill" style="--c:#eb6834;width:28.6%"></span><span class="rs-val">4/14（29%）</span></div></div></div>
+          <div class="rs-row"><div class="rs-name"><span data-zh="12/10 上午換衣" data-en="12/10 morning, different clothes">12/10 上午換衣</span><small data-zh="21 筆" data-en="21 events">21 筆</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 5／需人工確認 7／未知 9"><span class="rs-fill" style="--c:#eb6834;width:23.8%"></span><span class="rs-val">5/21（24%）</span></div></div></div>
+          <div class="rs-row"><div class="rs-name"><span data-zh="12/10 下午一" data-en="12/10 afternoon 1">12/10 下午一</span><small data-zh="9 筆" data-en="9 events">9 筆</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 8／需人工確認 1／未知 0"><span class="rs-fill" style="--c:#2a78d6;width:88.9%"></span><span class="rs-val">8/9（89%）</span></div></div></div>
+          <div class="rs-row"><div class="rs-name"><span data-zh="12/10 下午二" data-en="12/10 afternoon 2">12/10 下午二</span><small data-zh="13 筆" data-en="13 events">13 筆</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 12／需人工確認 1／未知 0"><span class="rs-fill" style="--c:#2a78d6;width:92.3%"></span><span class="rs-val">12/13（92%）</span></div></div></div>
+          <div class="rs-row"><div class="rs-name"><span data-zh="12/10 下午三" data-en="12/10 afternoon 3">12/10 下午三</span><small data-zh="10 筆，模板加入舊場次、門檻較嚴" data-en="10 events, older sessions added, stricter threshold">10 筆，模板加入舊場次、門檻較嚴</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 9／需人工確認 1／未知 0"><span class="rs-fill" style="--c:#2a78d6;width:90%"></span><span class="rs-val">9/10（90%）</span></div></div></div>
+          <div class="rs-note"
+            data-zh="<strong>不能解讀成「系統變準」：</strong>下午三批的模板是同一天、同一人、同一套衣服錄的 24 趟，距離變小是預期的；<strong>只有登錄者本人一人，沒有任何陌生人</strong>，門檻放寬（確認 5.09）還會讓冒充者更容易被確認。上午換衣與 12/9 兩批代表跨場次的情形（確認約 24–29%），兩者合看才完整。每批只有 7–21 筆事件，差一兩筆就差十個百分點以上。"
+            data-en="<strong>Do not read this as 'the system got more accurate':</strong> the afternoon templates are 24 trips recorded the same day, by the same person, in the same clothes, so smaller distances are expected; <strong>there is only the enrollee and no stranger at all</strong>, and a looser threshold (confirm 5.09) makes an impostor easier to confirm. The morning different-clothes batch and the two 12/9 batches show the cross-session case (about 24–29% confirmed); read both together. Each batch has only 7–21 events, so one or two events move the share by more than ten points.">
+            <strong>不能解讀成「系統變準」：</strong>下午三批的模板是同一天、同一人、同一套衣服錄的 24 趟，距離變小是預期的；<strong>只有登錄者本人一人，沒有任何陌生人</strong>，門檻放寬（確認 5.09）還會讓冒充者更容易被確認。上午換衣與 12/9 兩批代表跨場次的情形（確認約 24–29%），兩者合看才完整。每批只有 7–21 筆事件，差一兩筆就差十個百分點以上。
+          </div>
+          <details class="rs-table">
+            <summary data-zh="表格檢視" data-en="Table view">表格檢視</summary>
+            <table>
+              <tr><th data-zh="批次" data-en="Batch">批次</th><th data-zh="確認" data-en="Confirmed">確認</th><th data-zh="需人工確認" data-en="Needs check">需人工確認</th><th data-zh="未知" data-en="Unknown">未知</th></tr>
+              <tr><td data-zh="12/9 第一批" data-en="12/9 batch 1">12/9 第一批</td><td>0</td><td>2</td><td>5</td></tr>
+              <tr><td data-zh="12/9 第二批" data-en="12/9 batch 2">12/9 第二批</td><td>4</td><td>7</td><td>3</td></tr>
+              <tr><td data-zh="12/10 上午換衣" data-en="12/10 morning">12/10 上午換衣</td><td>5</td><td>7</td><td>9</td></tr>
+              <tr><td data-zh="12/10 下午一" data-en="12/10 afternoon 1">12/10 下午一</td><td>8</td><td>1</td><td>0</td></tr>
+              <tr><td data-zh="12/10 下午二" data-en="12/10 afternoon 2">12/10 下午二</td><td>12</td><td>1</td><td>0</td></tr>
+              <tr><td data-zh="12/10 下午三" data-en="12/10 afternoon 3">12/10 下午三</td><td>9</td><td>1</td><td>0</td></tr>
+            </table>
+          </details>
+        </div>
+
+        <div class="highlights-title" style="margin-top:28px" data-zh="離線方法驗證（MediaPipe，3 位受試者）" data-en="Offline method validation (MediaPipe, 3 subjects)">離線方法驗證（MediaPipe，3 位受試者）</div>
 
         <div class="metrics-grid">
           <div class="metric-card">
@@ -592,6 +628,8 @@
           </div>
         </div>
 
+        <details class="rs-table rs-fold" style="margin-top:18px">
+          <summary style="font-weight:700" data-zh="展開：身分辨識消融實驗、方向干擾與 FPS 實測" data-en="Expand: identity ablation, direction interference & FPS">展開：身分辨識消融實驗、方向干擾與 FPS 實測</summary>
         <!-- Chart 1: S1 ablation -->
         <div class="rs-card">
           <h3 data-zh="身分辨識消融實驗（S1，3 人，測試 42 樣本）" data-en="Identity-recognition ablation (S1, 3 people, 42 test samples)">身分辨識消融實驗（S1，3 人，測試 42 樣本）</h3>
@@ -688,7 +726,10 @@
             <div class="rs-note" data-zh="即時推論約 6–7 FPS，不足以做步態；改為 30 FPS 錄影、離線抽骨架。因此尾隨偵測為<strong>離線驗證</strong>。" data-en="Live inference at about 6–7 FPS is too slow for gait; we record at 30 FPS and extract skeletons offline, so tailgating detection is <strong>validated offline</strong>.">即時推論約 6–7 FPS，不足以做步態；改為 30 FPS 錄影、離線抽骨架。因此尾隨偵測為<strong>離線驗證</strong>。</div>
           </div>
         </div>
+        </details>
 
+        <details class="rs-table rs-fold" style="margin-top:18px">
+          <summary style="font-weight:700" data-zh="展開：離線尾隨判定與門檻掃描（尚未即時化）" data-en="Expand: offline tailgating decisions & threshold sweep (not yet live)">展開：離線尾隨判定與門檻掃描（尚未即時化）</summary>
         <!-- Chart 4: S2 threshold sweep -->
         <div class="rs-card" style="margin-top:22px">
           <h3 data-zh="尾隨判定：歐氏距離門檻掃描（S2，兩人一前一後 10 趟）" data-en="Tailgating decisions: Euclidean-threshold sweep (S2, 10 two-person trips)">尾隨判定：歐氏距離門檻掃描（S2，兩人一前一後 10 趟）</h3>
@@ -737,39 +778,8 @@
             </table>
           </details>
         </div>
+        </details>
 
-        <!-- Chart 5: Jetson live (trt_pose), added 2026-12-11 -->
-        <div class="rs-card" style="margin-top:22px">
-          <h3 data-zh="Jetson 即時辨識（trt_pose，單一受試者）：確認比例" data-en="Jetson live identity (trt_pose, one subject): confirmed share">Jetson 即時辨識（trt_pose，單一受試者）：確認比例</h3>
-          <div class="rs-sub" data-zh="每列＝一批現場事件中判定為「確認」的比例；事件不等於趟次（一次通過常被切成約 4 筆）" data-en="Each row = share of events in one live batch judged 'confirmed'; events are not trips (one pass is often split into about 4 events)">每列＝一批現場事件中判定為「確認」的比例；事件不等於趟次（一次通過常被切成約 4 筆）</div>
-          <div class="rs-legend">
-            <span style="--c:#eb6834" data-zh="登錄與測試不同場次（12/9 第二批含同日 T2，非獨立）" data-en="Enroll and test in different sessions (12/9 batch 2 includes same-day T2, not independent)">登錄與測試不同場次（12/9 第二批含同日 T2，非獨立）</span>
-            <span style="--c:#2a78d6" data-zh="當天登錄、當天測試（同人同衣）" data-en="Same-day enroll and test (same person, same clothes)">當天登錄、當天測試（同人同衣）</span>
-          </div>
-          <div class="rs-row"><div class="rs-name"><span data-zh="12/9 第一批" data-en="12/9 batch 1">12/9 第一批</span><small data-zh="7 筆" data-en="7 events">7 筆</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 0／需人工確認 2／未知 5"><span class="rs-fill" style="--c:#eb6834;width:0%"></span><span class="rs-val">0/7</span></div></div></div>
-          <div class="rs-row"><div class="rs-name"><span data-zh="12/9 第二批" data-en="12/9 batch 2">12/9 第二批</span><small data-zh="14 筆，模板含同日 T2" data-en="14 events, template includes same-day T2">14 筆，模板含同日 T2</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 4／需人工確認 7／未知 3"><span class="rs-fill" style="--c:#eb6834;width:28.6%"></span><span class="rs-val">4/14（29%）</span></div></div></div>
-          <div class="rs-row"><div class="rs-name"><span data-zh="12/10 上午換衣" data-en="12/10 morning, different clothes">12/10 上午換衣</span><small data-zh="21 筆" data-en="21 events">21 筆</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 5／需人工確認 7／未知 9"><span class="rs-fill" style="--c:#eb6834;width:23.8%"></span><span class="rs-val">5/21（24%）</span></div></div></div>
-          <div class="rs-row"><div class="rs-name"><span data-zh="12/10 下午一" data-en="12/10 afternoon 1">12/10 下午一</span><small data-zh="9 筆" data-en="9 events">9 筆</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 8／需人工確認 1／未知 0"><span class="rs-fill" style="--c:#2a78d6;width:88.9%"></span><span class="rs-val">8/9（89%）</span></div></div></div>
-          <div class="rs-row"><div class="rs-name"><span data-zh="12/10 下午二" data-en="12/10 afternoon 2">12/10 下午二</span><small data-zh="13 筆" data-en="13 events">13 筆</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 12／需人工確認 1／未知 0"><span class="rs-fill" style="--c:#2a78d6;width:92.3%"></span><span class="rs-val">12/13（92%）</span></div></div></div>
-          <div class="rs-row"><div class="rs-name"><span data-zh="12/10 下午三" data-en="12/10 afternoon 3">12/10 下午三</span><small data-zh="10 筆，模板加入舊場次、門檻較嚴" data-en="10 events, older sessions added, stricter threshold">10 筆，模板加入舊場次、門檻較嚴</small></div><div class="rs-bars"><div class="rs-bar" tabindex="0" data-tip="確認 9／需人工確認 1／未知 0"><span class="rs-fill" style="--c:#2a78d6;width:90%"></span><span class="rs-val">9/10（90%）</span></div></div></div>
-          <div class="rs-note"
-            data-zh="<strong>不能解讀成「系統變準」：</strong>下午三批的模板是同一天、同一人、同一套衣服錄的 24 趟，距離變小是預期的；<strong>只有登錄者本人一人，沒有任何陌生人</strong>，門檻放寬（確認 5.09）還會讓冒充者更容易被確認。上午換衣與 12/9 兩批代表跨場次的情形（確認約 24–29%），兩者合看才完整。每批只有 7–21 筆事件，差一兩筆就差十個百分點以上。"
-            data-en="<strong>Do not read this as 'the system got more accurate':</strong> the afternoon templates are 24 trips recorded the same day, by the same person, in the same clothes, so smaller distances are expected; <strong>there is only the enrollee and no stranger at all</strong>, and a looser threshold (confirm 5.09) makes an impostor easier to confirm. The morning different-clothes batch and the two 12/9 batches show the cross-session case (about 24–29% confirmed); read both together. Each batch has only 7–21 events, so one or two events move the share by more than ten points.">
-            <strong>不能解讀成「系統變準」：</strong>下午三批的模板是同一天、同一人、同一套衣服錄的 24 趟，距離變小是預期的；<strong>只有登錄者本人一人，沒有任何陌生人</strong>，門檻放寬（確認 5.09）還會讓冒充者更容易被確認。上午換衣與 12/9 兩批代表跨場次的情形（確認約 24–29%），兩者合看才完整。每批只有 7–21 筆事件，差一兩筆就差十個百分點以上。
-          </div>
-          <details class="rs-table">
-            <summary data-zh="表格檢視" data-en="Table view">表格檢視</summary>
-            <table>
-              <tr><th data-zh="批次" data-en="Batch">批次</th><th data-zh="確認" data-en="Confirmed">確認</th><th data-zh="需人工確認" data-en="Needs check">需人工確認</th><th data-zh="未知" data-en="Unknown">未知</th></tr>
-              <tr><td data-zh="12/9 第一批" data-en="12/9 batch 1">12/9 第一批</td><td>0</td><td>2</td><td>5</td></tr>
-              <tr><td data-zh="12/9 第二批" data-en="12/9 batch 2">12/9 第二批</td><td>4</td><td>7</td><td>3</td></tr>
-              <tr><td data-zh="12/10 上午換衣" data-en="12/10 morning">12/10 上午換衣</td><td>5</td><td>7</td><td>9</td></tr>
-              <tr><td data-zh="12/10 下午一" data-en="12/10 afternoon 1">12/10 下午一</td><td>8</td><td>1</td><td>0</td></tr>
-              <tr><td data-zh="12/10 下午二" data-en="12/10 afternoon 2">12/10 下午二</td><td>12</td><td>1</td><td>0</td></tr>
-              <tr><td data-zh="12/10 下午三" data-en="12/10 afternoon 3">12/10 下午三</td><td>9</td><td>1</td><td>0</td></tr>
-            </table>
-          </details>
-        </div>
 
         <hr class="metrics-divider">
 
@@ -1085,10 +1095,19 @@
       <h2 class="section-heading" data-zh="參考資料" data-en="References">參考資料</h2>
       <div class="ref-wrap">
         <ol class="ref-list">
-          <li>M. S. Nixon, J. N. Carter, “Automatic Recognition by Gait,” <em>Proceedings of the IEEE</em>, vol. 94, no. 11, pp. 2013–2024, Nov. 2006.</li>
-          <li>S. Jiang, Y. Wang, Y. Zhang, J. Sun, “Real Time Gait Recognition System Based on Kinect Skeleton Feature,” <em>ACCV 2014 Workshops</em>, LNCS 9008, Springer, 2015.</li>
-          <li>C. Fan, J. Liang, C. Shen, S. Hou, Y. Huang, S. Yu, “OpenGait: Revisiting Gait Recognition Towards Better Practicality,” <em>CVPR</em>, 2023, pp. 9707–9716.（未來工作：資料擴充後的升級方向）</li>
+          <li>S. Jiang, Y. Wang, Y. Zhang, and J. Sun, “Real time gait recognition system based on Kinect skeleton feature,” in <em>Computer Vision – ACCV 2014 Workshops</em>, LNCS, vol. 9008, 2015, pp. 46–57.</li>
+          <li>M. S. Nixon and J. N. Carter, “Automatic recognition by gait,” <em>Proc. IEEE</em>, vol. 94, no. 11, pp. 2013–2024, Nov. 2006, doi: 10.1109/JPROC.2006.886018.</li>
+          <li>NVIDIA-AI-IOT, “trt_pose: Real-time pose estimation accelerated with NVIDIA TensorRT,” GitHub repository (MIT License). [Online]. Available: <a href="https://github.com/NVIDIA-AI-IOT/trt_pose" target="_blank" rel="noopener">https://github.com/NVIDIA-AI-IOT/trt_pose</a>. [Accessed: Dec. 11, 2026].</li>
+          <li>C. Lugaresi <em>et al.</em>, “MediaPipe: A framework for building perception pipelines,” arXiv:1906.08172, 2019.</li>
+          <li>C. Fan, J. Liang, C. Shen, S. Hou, Y. Huang, and S. Yu, “OpenGait: Revisiting gait recognition toward better practicality,” in <em>Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)</em>, 2023, pp. 9707–9716, doi: 10.1109/CVPR52729.2023.00936.</li>
+          <li>T. Teepe, A. Khan, J. Gilg, F. Herzog, S. Hörmann, and G. Rigoll, “GaitGraph: Graph convolutional network for skeleton-based gait recognition,” in <em>Proc. IEEE Int. Conf. Image Processing (ICIP)</em>, 2021, pp. 2314–2318, doi: 10.1109/ICIP42928.2021.9506717.</li>
+          <li>R. Liao, S. Yu, W. An, and Y. Huang, “A model-based gait recognition method with body pose and human prior knowledge,” <em>Pattern Recognit.</em>, vol. 98, Art. no. 107069, 2020, doi: 10.1016/j.patcog.2019.107069.</li>
+          <li>Google, “Gemma 4 12B: A unified, encoder-free multimodal model,” Google, Jun. 3, 2026. [Online]. Available: <a href="https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/</a>. 本專題實際使用 ollama 模型標籤 gemma4:12b（Q4_K_M 量化），授權 Apache 2.0。</li>
+          <li>P. Huang, S. Hou, C. Cao, X. Liu, and Y. Huang, “Vocabulary-guided gait recognition,” in <em>Advances in Neural Information Processing Systems</em>, vol. 38, 2025, pp. 155316–155338, doi: 10.52202/085713-4678.</li>
+          <li>X. Wang, J. Jin, C. Li, J. Tang, C. Zhang, and W. Wang, “Pedestrian attribute recognition via CLIP-based prompt vision-language fusion,” <em>IEEE Trans. Circuits Syst. Video Technol.</em>, vol. 35, no. 1, pp. 148–161, 2025, doi: 10.1109/TCSVT.2024.3454366.</li>
+          <li>K. Niu, H. Yu, M. Zhao, T. Fu, S. Yi, W. Lu, B. Li, X. Qian, and X. Xue, “ChatReID: Open-ended interactive person retrieval via hierarchical progressive tuning for vision language models,” in <em>Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)</em>, 2025, pp. 24245–24254, doi: 10.1109/ICCV51701.2025.02247.</li>
         </ol>
+        <p style="margin-top:14px;font-size:.88rem;color:var(--muted,#666);line-height:1.7" data-zh="參考文獻分兩類。<strong>實際使用的工具：</strong>trt_pose [3]、MediaPipe [4]、Gemma（gemma4:12b）[8]。<strong>相關研究，僅作背景與對照，並非採用其方法：</strong>[1]、[2]、[5]、[6]、[7]、[9]、[10]、[11]。其中 [9]–[11] 多需要訓練或微調 VLM；本專題不微調 VLM，也不以 VLM 判斷身份，而是讓 VLM 只描述單人裁切圖的衣著。本專題未實作文獻中的步頻、DTW 等方法，也不宣稱使用其公式。" data-en="References fall into two groups. <strong>Tools actually used:</strong> trt_pose [3], MediaPipe [4], Gemma (gemma4:12b) [8]. <strong>Related work, cited as background and comparison only, not adopted:</strong> [1], [2], [5], [6], [7], [9], [10], [11]. Most of [9]–[11] require training or fine-tuning a VLM; this project does not fine-tune a VLM and does not use one to decide identity — the VLM only describes clothing in single-person crops. Gait-cycle, DTW and similar methods from the literature are not implemented, and their formulas are not claimed.">參考文獻分兩類。<strong>實際使用的工具：</strong>trt_pose [3]、MediaPipe [4]、Gemma（gemma4:12b）[8]。<strong>相關研究，僅作背景與對照，並非採用其方法：</strong>[1]、[2]、[5]、[6]、[7]、[9]、[10]、[11]。其中 [9]–[11] 多需要訓練或微調 VLM；本專題不微調 VLM，也不以 VLM 判斷身份，而是讓 VLM 只描述單人裁切圖的衣著。本專題未實作文獻中的步頻、DTW 等方法，也不宣稱使用其公式。</p>
       </div>
     </section>
 
